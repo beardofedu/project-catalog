@@ -1,3 +1,4 @@
 node_modules/
 assets/
 _site/
+__pycache__/
