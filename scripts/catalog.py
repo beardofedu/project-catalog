@@ -39,6 +39,19 @@ def text(value, limit, label, empty=False):
     return value
 
 
+def evidence_matches(quote, source):
+    def normalize(value):
+        punctuation = str.maketrans({
+            "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
+            "\u2013": "-", "\u2014": "-", "\u2026": "...",
+        })
+        return " ".join(value.translate(punctuation).casefold().split())
+
+    normalized = normalize(quote)
+    return bool(normalized) and any(
+        normalized in normalize(source[field]) for field in ("description", "readme"))
+
+
 def read_json(path):
     path = Path(path)
     require(path.is_file() and not path.is_symlink(), f"Not a regular JSON file: {path}")
@@ -181,7 +194,7 @@ def prepare(repos, current, curation, cached=None):
         valid = previous and previous["fingerprint"] == repo["fingerprint"]
         if valid and previous["enriched"]:
             quote = previous["evidence"]
-            require((quote and (quote in repo["description"] or quote in repo["readme"])) or
+            require(evidence_matches(quote, repo) or
                     (not quote and previous["description"] == (repo["description"] or FALLBACK)),
                     "Cached enrichment has no matching source evidence")
         record = {
@@ -222,23 +235,40 @@ def apply_enrichment(snapshot, result):
         require(isinstance(item, dict) and set(item) ==
                 {"name", "description", "section", "evidence"}, "Invalid AI record fields")
         name = item["name"]
-        require(name in expected and name not in seen, "Unknown or duplicate AI repository")
+        require(isinstance(name, str) and name in expected and name not in seen,
+                "Unknown or duplicate AI repository")
         seen.add(name)
-        require(item["section"] in ids, "Unknown AI section")
-        description = text(item["description"], 400, "AI description", empty=True)
-        quote = text(item["evidence"], 500, "AI evidence", empty=True)
         source = expected[name]
-        if description:
-            require(quote.strip() and
-                    (quote in source["description"] or quote in source["readme"]),
-                    "AI evidence must be a verbatim source excerpt")
-        else:
-            require(not quote, "Empty AI descriptions must have empty evidence")
+        quote = item["evidence"]
+        if isinstance(quote, str):
+            quote = quote.replace("\r\n", "\n")
+        for value in (item["description"], item["section"], quote):
+            require(not isinstance(value, str) or not any(
+                ord(c) < 32 and c not in "\n\t" for c in value),
+                "AI record contains control characters")
+        try:
+            require(isinstance(item["section"], str) and item["section"] in ids,
+                    "Unknown AI section")
+            description = text(item["description"], 400, "AI description", empty=True)
+            quote = text(quote, 500, "AI evidence", empty=True)
+            if description:
+                require(evidence_matches(quote, source),
+                        "AI evidence does not match a source excerpt")
+            else:
+                require(not quote, "Empty AI descriptions must have empty evidence")
+        except ValueError as error:
+            print(f"Warning: {name}: {error}; using public metadata fallback.",
+                  file=sys.stderr)
+            records[name].update(
+                description=source["description"] or FALLBACK, evidence="", enriched=False)
+            continue
         records[name].update(
             description=description or source["description"] or FALLBACK,
             section=item["section"], evidence=quote, enriched=True)
-    require(all(any(r["section"] == s["id"] for r in records.values()) for s in proposals),
-            "AI proposed an unused section")
+    for section in proposals:
+        if not any(r["section"] == section["id"] for r in records.values()):
+            sections.remove(section)
+            print(f"Warning: ignoring unused AI section {section['id']}.", file=sys.stderr)
     return {"version": VERSION, "sections": sections, "repositories": list(records.values())}
 
 

@@ -69,11 +69,19 @@ access and `id-token: write` in the reusable-workflow caller; these additional
 permissions are not granted to the agent. All issue publication and status
 comments are disabled. The reusable workflow has no repository write permission.
 The separate trusted publisher validates exact batch membership, field sizes,
-section identities, and verbatim evidence excerpts, then escapes all rendered
+section identities, and source evidence excerpts (ignoring case, whitespace,
+line endings, and typographic quote/dash differences), then escapes all rendered
 text. Evidence quotes support review; they cannot prove every AI claim correct.
 Never merge descriptions or new categories without reviewing them.
 
-API, AI, malformed-output, or validation failures stop publication without
+Invalid individual descriptions, evidence quotes, or section assignments produce
+a warning and fall back to that repository's public metadata (or the explicit
+missing-description notice), retaining its previous section. These entries stay
+pending for enrichment on a later run; valid suggestions in the same batch still
+publish. Unused proposed sections are discarded with a warning.
+
+API, AI, malformed response envelopes/batch identities, or security validation
+failures stop publication without
 deleting the last valid catalog or modifying an existing PR. Later runs reuse
 valid enrichment from the **open** PR's exact head revision, avoiding repeated
 AI spending and changing suggestions for unchanged evidence. Closed PRs are not
