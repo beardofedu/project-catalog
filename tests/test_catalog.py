@@ -82,6 +82,25 @@ class DiscoveryTests(unittest.TestCase):
         self.assertTrue(any("page=2" in p for p in requests))
         self.assertTrue(all(r["readme"] == "" for r in repos))
 
+    def test_activity_signals_do_not_change_fingerprints(self):
+        def fetch_with(pushed):
+            def fetch(path, **kwargs):
+                if path == "/users/beardofedu":
+                    return {"public_repos": 1}
+                if "/readme" in path:
+                    return None
+                return [{"id": 1, "name": "demo", "owner": {"login": "beardofedu"},
+                         "private": False, "fork": False, "archived": False,
+                         "pushed_at": pushed, "created_at": "2018-01-01T00:00:00Z",
+                         "stargazers_count": 3, "size": 12, "language": "Python"}]
+            return catalog.discover(fetch)[0]
+
+        old, new = fetch_with("2019-04-02T10:00:00Z"), fetch_with("2026-11-30T10:00:00Z")
+        self.assertEqual(old["fingerprint"], new["fingerprint"])
+        self.assertEqual(old["activity"], {
+            "created": "2018-01-01", "last_push": "2019-04-02", "stars": 3, "forks": 0,
+            "size_kb": 12, "language": "Python"})
+
     def test_partial_readme_failure_aborts_discovery(self):
         def fetch(path, **kwargs):
             if path == "/users/beardofedu":
@@ -225,6 +244,57 @@ class CatalogTests(unittest.TestCase):
                     self.assertEqual([r["name"] for r in catalog.prepare(
                         repos, empty(), self.curated, generated)["batch"]], ["invalid"])
                     catalog.render(generated, self.curated, TEMPLATE)
+
+    def test_ai_exclusion_hides_repo_until_curated_or_pushed_again(self):
+        repos = [source("keep"), {**source("oneoff"), "activity": {"last_push": "2019-04-02"}}]
+        snapshot = catalog.prepare(repos, empty(), self.curated)
+        result = {"sections": [], "repositories": [
+            {**proposal("keep"), "include": True, "exclusion_reason": ""},
+            {**proposal("oneoff"), "include": False,
+             "exclusion_reason": "Single 2019 commit; a one-off experiment."}]}
+        generated = catalog.apply_enrichment(snapshot, result)
+        hidden = generated["repositories"][1]
+        self.assertEqual((hidden["listed"], hidden["reviewed_push"]), (False, "2019-04-02"))
+        rendered = catalog.render(generated, self.curated, TEMPLATE)
+        self.assertIn("beardofedu/keep", rendered)
+        self.assertNotIn("beardofedu/oneoff", rendered)
+        self.assertEqual(catalog.prepare(repos, empty(), self.curated, generated)["batch"], [])
+
+        self.curated["repositories"]["oneoff"] = {"listed": True}
+        self.assertIn("beardofedu/oneoff", catalog.render(generated, self.curated, TEMPLATE))
+        del self.curated["repositories"]["oneoff"]
+
+        repos[1] = {**repos[1], "activity": {"last_push": "2026-11-30"}}
+        revived = catalog.prepare(repos, empty(), self.curated, generated)
+        self.assertEqual([r["name"] for r in revived["batch"]], ["oneoff"])
+        self.assertTrue(revived["repositories"][1]["listed"])
+
+    def test_curation_can_hide_a_repository(self):
+        self.curated["repositories"]["demo"] = {"listed": False}
+        generated = catalog.apply_enrichment(self.snapshot, self.result)
+        self.assertNotIn("beardofedu/demo", catalog.render(generated, self.curated, TEMPLATE))
+        self.curated["repositories"]["demo"] = {"listed": "no"}
+        with self.assertRaisesRegex(ValueError, "listed"):
+            catalog.prepare([source()], empty(), self.curated)
+
+    def test_invalid_listing_decision_falls_back_to_listed(self):
+        for fields in ({"include": False, "exclusion_reason": " "},
+                       {"include": "no", "exclusion_reason": "Stale."},
+                       {"include": False, "exclusion_reason": "x" * 301}):
+            with self.subTest(fields=fields), patch("sys.stderr", new_callable=io.StringIO):
+                self.result["repositories"] = [{**proposal(), **fields}]
+                record = catalog.apply_enrichment(self.snapshot, self.result)["repositories"][0]
+                self.assertTrue(record["listed"])
+                self.assertFalse(record["enriched"])
+
+    def test_enrichment_without_listing_decision_is_reviewed_again(self):
+        generated = catalog.apply_enrichment(self.snapshot, self.result)
+        for key in ("listed", "listing_reason", "reviewed_push"):
+            del generated["repositories"][0][key]
+        catalog.validate_catalog(generated)
+        snapshot = catalog.prepare([source()], empty(), self.curated, generated)
+        self.assertEqual([r["name"] for r in snapshot["batch"]], ["demo"])
+        self.assertTrue(snapshot["repositories"][0]["enriched"])
 
     def test_insufficient_evidence_uses_explicit_factual_fallback(self):
         snapshot = catalog.prepare(

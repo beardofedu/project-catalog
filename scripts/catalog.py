@@ -3,6 +3,7 @@
 
 import argparse
 import base64
+from datetime import datetime, timezone
 import hashlib
 import html
 import json
@@ -22,6 +23,7 @@ MAX_BATCH = 20
 MAX_README = 8000
 MAX_JSON = 20_000_000
 FALLBACK = "No repository description is available yet."
+MAX_REASON = 300
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -50,6 +52,26 @@ def evidence_matches(quote, source):
     normalized = normalize(quote)
     return bool(normalized) and any(
         normalized in normalize(source[field]) for field in ("description", "readme"))
+
+
+def activity(repo):
+    """Bounded activity signals. Excluded from fingerprints to avoid push churn."""
+    def day(value):
+        require(value is None or (isinstance(value, str) and
+                re.fullmatch(r"\d{4}-\d{2}-\d{2}(T.*)?", value)), "Invalid repository date")
+        return value[:10] if value else ""
+
+    def count(value):
+        require(value is None or (isinstance(value, int) and not isinstance(value, bool)
+                and value >= 0), "Invalid repository count")
+        return value or 0
+
+    return {
+        "created": day(repo.get("created_at")), "last_push": day(repo.get("pushed_at")),
+        "stars": count(repo.get("stargazers_count")), "forks": count(repo.get("forks_count")),
+        "size_kb": count(repo.get("size")),
+        "language": text(repo.get("language") or "", 100, "language", empty=True),
+    }
 
 
 def read_json(path):
@@ -111,6 +133,7 @@ def discover(fetch=api):
                 "Invalid repository topics")
             source["fingerprint"] = hashlib.sha256(
                 json.dumps([VERSION, source], sort_keys=True).encode()).hexdigest()
+            source["activity"] = activity(repo)
             repos.append(source)
             require(len(repos) <= MAX_REPOS, "Repository limit exceeded; increase MAX_REPOS")
         if len(batch) < 100:
@@ -159,11 +182,23 @@ def validate_catalog(catalog):
         require(isinstance(repo["enriched"], bool) and isinstance(repo["fork"], bool)
                 and isinstance(repo["archived"], bool), "Invalid cached status")
         text(repo["evidence"], 500, "cached evidence", empty=True)
+        require(isinstance(repo.get("listed", True), bool), "Invalid cached listing")
+        text(repo.get("listing_reason", ""), MAX_REASON, "cached listing reason", empty=True)
+        require(re.fullmatch(r"(\d{4}-\d{2}-\d{2})?", repo.get("reviewed_push", "")),
+                "Invalid cached review date")
     return catalog
 
 
 def is_curated(name, curation):
     return {"description", "section"} <= curation["repositories"].get(name, {}).keys()
+
+
+def is_listed(record, curation):
+    override = curation["repositories"].get(record["name"], {})
+    # Maintainers decide explicitly; fully curated entries are listed by default.
+    if "listed" in override:
+        return override["listed"]
+    return is_curated(record["name"], curation) or record.get("listed", True)
 
 
 def prepare(repos, current, curation, cached=None):
@@ -182,10 +217,13 @@ def prepare(repos, current, curation, cached=None):
     overrides = curation["repositories"]
     require(isinstance(overrides, dict), "Invalid curation overrides")
     for override in overrides.values():
-        require(set(override) <= {"title", "description", "section", "kind"},
+        require(set(override) <= {"title", "description", "section", "kind", "listed"},
                 "Unknown curation field")
         for key, value in override.items():
-            text(value, 1000 if key == "description" else 150, f"curation {key}")
+            if key == "listed":
+                require(isinstance(value, bool), "Curation listed must be true or false")
+            else:
+                text(value, 1000 if key == "description" else 150, f"curation {key}")
         if "section" in override:
             require(override["section"] in sections, "Unknown curated section")
     records, pending = [], []
@@ -204,9 +242,20 @@ def prepare(repos, current, curation, cached=None):
             "evidence": previous.get("evidence", "") if valid else "",
             "enriched": bool(valid and previous.get("enriched")),
             "fork": repo["fork"], "archived": repo["archived"],
+            "listed": previous.get("listed", True) if valid else True,
+            "listing_reason": previous.get("listing_reason", "") if valid else "",
+            "reviewed_push": previous.get("reviewed_push", "") if valid else "",
         }
+        # Older enrichments predate listing decisions and need one.
+        unreviewed = record["enriched"] and "listed" not in previous
+        # A hidden repository that received new pushes is shown until re-reviewed.
+        revived = (not record["listed"] and
+                   repo.get("activity", {}).get("last_push", "") > record["reviewed_push"])
+        if revived:
+            record.update(listed=True, listing_reason="")
         # A previous description with stale evidence must not survive changed sources.
-        if not record["enriched"] and not is_curated(repo["name"], curation):
+        if ((not record["enriched"] or unreviewed or revived)
+                and not is_curated(repo["name"], curation)):
             pending.append({**repo, "previous_section": record["section"]})
         records.append(record)
     # Only send bounded evidence for a bounded batch. All repositories are rendered,
@@ -232,8 +281,9 @@ def apply_enrichment(snapshot, result):
     records = {r["name"]: dict(r) for r in snapshot["repositories"]}
     seen = set()
     for item in result["repositories"]:
-        require(isinstance(item, dict) and set(item) ==
-                {"name", "description", "section", "evidence"}, "Invalid AI record fields")
+        required = {"name", "description", "section", "evidence"}
+        require(isinstance(item, dict) and required <= set(item) <=
+                required | {"include", "exclusion_reason"}, "Invalid AI record fields")
         name = item["name"]
         require(isinstance(name, str) and name in expected and name not in seen,
                 "Unknown or duplicate AI repository")
@@ -242,7 +292,9 @@ def apply_enrichment(snapshot, result):
         quote = item["evidence"]
         if isinstance(quote, str):
             quote = quote.replace("\r\n", "\n")
-        for value in (item["description"], item["section"], quote):
+        include = item.get("include", True)
+        reason = item.get("exclusion_reason", "")
+        for value in (item["description"], item["section"], quote, reason):
             require(not isinstance(value, str) or not any(
                 ord(c) < 32 and c not in "\n\t" for c in value),
                 "AI record contains control characters")
@@ -256,15 +308,21 @@ def apply_enrichment(snapshot, result):
                         "AI evidence does not match a source excerpt")
             else:
                 require(not quote, "Empty AI descriptions must have empty evidence")
+            require(isinstance(include, bool), "AI include must be true or false")
+            reason = text(reason, MAX_REASON, "AI exclusion reason", empty=True).strip()
+            require(include or reason, "Excluded repositories need a reason")
         except ValueError as error:
             print(f"Warning: {name}: {error}; using public metadata fallback.",
                   file=sys.stderr)
             records[name].update(
-                description=source["description"] or FALLBACK, evidence="", enriched=False)
+                description=source["description"] or FALLBACK, evidence="", enriched=False,
+                listed=True, listing_reason="", reviewed_push="")
             continue
         records[name].update(
             description=description or source["description"] or FALLBACK,
-            section=item["section"], evidence=quote, enriched=True)
+            section=item["section"], evidence=quote, enriched=True,
+            listed=include, listing_reason="" if include else reason,
+            reviewed_push=source.get("activity", {}).get("last_push", ""))
     for section in proposals:
         if not any(r["section"] == section["id"] for r in records.values()):
             sections.remove(section)
@@ -281,6 +339,8 @@ def render(catalog, curation, template):
     escape = html.escape
     records = []
     for repo in catalog["repositories"]:
+        if not is_listed(repo, curation):
+            continue
         record = dict(repo)
         record.update(curation["repositories"].get(repo["name"], {}))
         record.setdefault("title", repo["name"])
@@ -347,6 +407,7 @@ def collect(output):
     output.mkdir(parents=True, exist_ok=True)
     write_json(output / "snapshot.json", snapshot)
     write_json(output / "input.json", {
+        "collected_on": datetime.now(timezone.utc).date().isoformat(),
         "sections": snapshot["sections"], "repositories": snapshot["batch"],
     })
     if os.environ.get("GITHUB_OUTPUT"):
@@ -367,13 +428,23 @@ def publish(snapshot_path, result_path, bootstrap=False):
     # Validate everything before modifying either tracked output.
     write_json(ROOT / "catalog/catalog.json", catalog)
     (ROOT / "index.html").write_text(rendered)
-    remaining = sum(not r["enriched"] and not is_curated(r["name"], snapshot["curation"])
+    curation = snapshot["curation"]
+    remaining = sum(not r["enriched"] and not is_curated(r["name"], curation)
                     for r in catalog["repositories"])
+    hidden = [r for r in catalog["repositories"] if not is_listed(r, curation)]
     summary = (f"Catalog contains {len(catalog['repositories'])} owned public repositories "
                f"(including forks and archives). {remaining} await AI enrichment.\n\n"
                "Descriptions and topic suggestions require human review. Evidence excerpts "
                "are recorded in `catalog/catalog.json`; metadata-only entries remain explicit. "
                "Manual curation is in `catalog/curation.json`. Merge this PR to publish via Pages.\n")
+    if hidden:
+        summary += (f"\n{len(hidden)} repositories are hidden from the page as likely one-offs "
+                    "or out of scope. Set `\"listed\": true` in `catalog/curation.json` to "
+                    "show one:\n\n")
+        for repo in hidden:
+            reason = " ".join(repo.get("listing_reason", "").replace("`", "'").split())
+            summary += f"- `{repo['name']}`: {reason or 'Hidden by curation.'}\n"
+    print(summary)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
             stream.write(summary)

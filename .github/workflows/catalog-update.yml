@@ -98,8 +98,10 @@ jobs:
           body: |
             Refresh owned public repositories, including forks and archived projects.
 
-            Review AI descriptions, supporting evidence excerpts, and new topic sections
-            in `catalog/catalog.json`. Manual curation in `catalog/curation.json` wins.
+            Review AI descriptions, supporting evidence excerpts, new topic sections,
+            and repositories hidden as likely one-offs (`listed: false`, with a
+            `listing_reason`) in `catalog/catalog.json`. Manual curation in
+            `catalog/curation.json` wins; set `"listed": true` there to show a hidden repository.
             Metadata-only entries remain explicit while bounded enrichment batches drain.
             The run summary reports the remaining enrichment backlog.
 
