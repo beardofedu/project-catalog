@@ -1,5 +1,6 @@
 import copy
 import importlib.util
+import io
 from html.parser import HTMLParser
 from pathlib import Path
 import tempfile
@@ -161,18 +162,68 @@ class CatalogTests(unittest.TestCase):
         next_snapshot = catalog.prepare([source("replacement")], previous, self.curated)
         self.assertEqual([r["name"] for r in next_snapshot["repositories"]], ["replacement"])
 
-    def test_rejects_missing_duplicate_unknown_and_ungrounded_ai_records(self):
+    def test_rejects_missing_duplicate_unknown_and_malformed_ai_records(self):
         invalid_results = [
             {"sections": [], "repositories": []},
             {"sections": [], "repositories": [proposal(), proposal()]},
             {"sections": [], "repositories": [proposal("unknown")]},
-            {"sections": [], "repositories": [{**proposal(), "section": "unknown"}]},
-            {"sections": [], "repositories": [{**proposal(), "evidence": "Invented facts"}]},
+            {"sections": [], "repositories": [{**proposal(), "name": []}]},
             {"sections": [], "repositories": [{**proposal(), "command": "execute me"}]},
+            {"sections": [], "repositories": [{**proposal(), "description": "Bad\x00text"}]},
+            {"sections": [], "repositories": [{**proposal(), "evidence": "Bad\x1btext"}]},
         ]
         for result in invalid_results:
             with self.subTest(result=result), self.assertRaises(ValueError):
                 catalog.apply_enrichment(self.snapshot, result)
+
+    def test_case_whitespace_and_punctuation_tolerant_evidence_survives_cache_reuse(self):
+        examples = [
+            ("Ansible Commvault module can be used in playbooks to automate "
+             "commvault operations\r\n",
+             "Ansible commvault module can be used in playbooks to automate "
+             "commvault operations"),
+            ("A practical\r\n guide.\tLearn by doing.", "a practical guide.\r\nLearn by doing."),
+            ('A \u201cpractical\u201d guide \u2014 it\u2019s useful\u2026',
+             'A "practical" guide - it\'s useful...'),
+        ]
+        for readme, quote in examples:
+            with self.subTest(readme=readme):
+                repo = {**source("ansible"), "description": "", "readme": readme}
+                snapshot = catalog.prepare([repo], empty(), self.curated)
+                result = {"sections": [], "repositories": [
+                    {**proposal("ansible"), "evidence": quote}]}
+                generated = catalog.apply_enrichment(snapshot, result)
+                self.assertTrue(generated["repositories"][0]["enriched"])
+                self.assertEqual(catalog.prepare(
+                    [repo], empty(), self.curated, generated)["batch"], [])
+
+    def test_invalid_item_falls_back_without_losing_valid_batch_members(self):
+        invalid = [
+            {"section": "unknown"}, {"section": []},
+            {"description": "x" * 401}, {"description": None},
+            {"evidence": "Invented facts"}, {"evidence": "x" * 501},
+            {"evidence": None}, {"evidence": " \n\t"},
+            {"description": "", "evidence": "A practical guide."},
+        ]
+        for fields in invalid:
+            for metadata in ("Metadata fallback.", ""):
+                with self.subTest(fields=fields, metadata=metadata):
+                    repos = [source("valid"), {**source("invalid"), "description": metadata}]
+                    snapshot = catalog.prepare(repos, empty(), self.curated)
+                    result = {"sections": [], "repositories": [
+                        proposal("valid"), {**proposal("invalid"), **fields}]}
+                    with patch("sys.stderr", new_callable=io.StringIO) as warnings:
+                        generated = catalog.apply_enrichment(snapshot, result)
+                    valid, fallback = generated["repositories"]
+                    self.assertTrue(valid["enriched"])
+                    self.assertEqual(fallback["description"], metadata or catalog.FALLBACK)
+                    self.assertEqual(fallback["section"], "other")
+                    self.assertEqual(fallback["evidence"], "")
+                    self.assertFalse(fallback["enriched"])
+                    self.assertIn("invalid:", warnings.getvalue())
+                    self.assertEqual([r["name"] for r in catalog.prepare(
+                        repos, empty(), self.curated, generated)["batch"]], ["invalid"])
+                    catalog.render(generated, self.curated, TEMPLATE)
 
     def test_insufficient_evidence_uses_explicit_factual_fallback(self):
         snapshot = catalog.prepare(
@@ -196,11 +247,47 @@ class CatalogTests(unittest.TestCase):
         self.assertNotIn("<img", rendered)
         self.assertIn("&lt;script&gt;", rendered)
 
-    def test_rejects_unused_or_conflicting_section_ids(self):
-        for sid in ("main", "page", "training", "training-title", 'x" onclick="bad', "unused"):
+    def test_rejects_conflicting_or_unsafe_section_ids(self):
+        for sid in ("main", "training", "training-title", 'x" onclick="bad'):
             self.result["sections"] = [{"id": sid, "title": "New", "description": "New."}]
             with self.subTest(sid=sid), self.assertRaises(ValueError):
                 catalog.apply_enrichment(self.snapshot, self.result)
+
+    def test_discards_unused_proposed_section_after_fallback(self):
+        self.result["sections"] = [
+            {"id": "new", "title": "New", "description": "New."}]
+        self.result["repositories"][0].update(section="new", evidence="Invented facts")
+        with patch("sys.stderr", new_callable=io.StringIO) as warnings:
+            generated = catalog.apply_enrichment(self.snapshot, self.result)
+        self.assertEqual(generated["sections"], self.snapshot["sections"])
+        self.assertIn("ignoring unused AI section new", warnings.getvalue())
+
+    def test_evidence_must_match_one_source_without_removing_word_boundaries(self):
+        for quote in ("guide. A practical", "Apractical guide."):
+            self.result["repositories"][0]["evidence"] = quote
+            with self.subTest(quote=quote), patch("sys.stderr", new_callable=io.StringIO):
+                generated = catalog.apply_enrichment(self.snapshot, self.result)
+            self.assertFalse(generated["repositories"][0]["enriched"])
+
+    def test_publish_persists_metadata_fallback_and_preserves_previous_section(self):
+        previous = catalog.apply_enrichment(self.snapshot, self.result)
+        changed = {**source(), "description": "Updated metadata.", "fingerprint": "b" * 64}
+        snapshot = catalog.prepare([changed], previous, self.curated)
+        self.result["repositories"][0].update(section="other", evidence="Invented facts")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            catalog.write_json(root / "snapshot.json", snapshot)
+            catalog.write_json(root / "result.json", self.result)
+            (root / "index.html").write_text(TEMPLATE)
+            with patch.object(catalog, "ROOT", root), patch(
+                    "sys.stderr", new_callable=io.StringIO):
+                catalog.publish(root / "snapshot.json", root / "result.json")
+            saved = catalog.read_json(root / "catalog/catalog.json")
+            record = saved["repositories"][0]
+            self.assertEqual(record["description"], "Updated metadata.")
+            self.assertEqual(record["section"], "training")
+            self.assertFalse(record["enriched"])
+            self.assertIn("Updated metadata.", (root / "index.html").read_text())
 
     def test_new_manual_section_can_be_rendered_before_next_collection(self):
         generated = catalog.apply_enrichment(self.snapshot, self.result)
