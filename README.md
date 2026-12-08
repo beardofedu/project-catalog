@@ -62,6 +62,14 @@ Fingerprints cover bounded source evidence, not timestamps, so ordinary pushes
 outside that evidence do not cause taxonomy churn. Existing section IDs are
 retained; empty sections disappear from navigation without losing their IDs.
 
+The evidence artifact contains a manifest with the collection date, shared
+section definitions, and exact repository/file identities, plus at most 20
+numbered per-repository JSON files. Each file is read separately with `cat`.
+Collection checks the serialized UTF-8 size of every file (including the
+manifest) against a **16,000-byte** limit before writing the evidence artifact.
+Oversized evidence fails collection explicitly rather than being truncated or
+omitted. The full trusted snapshot remains a separate publisher-only artifact.
+
 AI receives bounded public evidence as untrusted data, with no repository
 checkout, GitHub tools, or general network access. The Copilot **agent job** has
 only `contents: read` and no write/OIDC permissions. The compiled gh-aw
@@ -124,8 +132,9 @@ own public-evidence/session artifacts under repository retention settings.
 Unchanged, already-enriched evidence skips the AI workflow entirely. The main
 agent has a shared per-run budget of 40 turns, 15 minutes of inference
 (25-minute job), and a 5,000-AIC proxy budget. Each batch remains capped at 20
-repositories; the agent is instructed to read the input once with `cat` and write
-the complete JSON in one edit rather than making incremental changes.
+repositories; the agent reads the manifest and each listed repository file once,
+with a separate `cat` call per file, then writes the complete JSON in one edit
+rather than making incremental changes.
 The compiler's separate threat-detection pass defaults to
 10 minutes and 400 AIC; `GH_AW_DEFAULT_DETECTION_MAX_AI_CREDITS` can lower that
 budget. AIC is estimated ($0.01/AIC), not a guaranteed native Copilot billing

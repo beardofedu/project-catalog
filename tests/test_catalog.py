@@ -1,6 +1,7 @@
 import copy
 import importlib.util
 import io
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 import tempfile
@@ -119,6 +120,97 @@ class DiscoveryTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "incomplete"):
             catalog.discover(fetch)
+
+
+class EnrichmentInputTests(unittest.TestCase):
+    def test_collect_splits_full_batch_without_losing_evidence_or_snapshot(self):
+        repos = [{**source(f"demo-{i:02}"), "readme": "A" * catalog.MAX_README}
+                 for i in range(25)]
+        snapshot = catalog.prepare(repos, empty(), curation())
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "collected"
+            github_output = Path(directory) / "github-output"
+            with patch.object(catalog, "read_json", side_effect=[empty(), curation()]), \
+                    patch.object(catalog, "api", return_value=[]), \
+                    patch.object(catalog, "discover", return_value=repos), \
+                    patch.dict("os.environ", {"GITHUB_OUTPUT": str(github_output)}):
+                catalog.collect(output)
+            self.assertEqual(catalog.read_json(output / "snapshot.json"), snapshot)
+            self.assertEqual(github_output.read_text(), "needs_ai=true\n")
+            inputs = output / "evidence"
+            manifest = catalog.read_json(inputs / "input.json")
+            self.assertRegex(manifest["collected_on"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertEqual(manifest["sections"], snapshot["sections"])
+            self.assertEqual(len(manifest["repository_files"]), 20)
+            recovered = []
+            for i, item in enumerate(manifest["repository_files"], 1):
+                self.assertEqual(item["file"], f"repo-{i:02}.json")
+                repo = catalog.read_json(inputs / item["file"])
+                self.assertEqual(repo["name"], item["name"])
+                recovered.append(repo)
+            self.assertEqual(recovered, snapshot["batch"])
+            self.assertEqual({p.name for p in inputs.iterdir()},
+                             {"input.json"} | {r["file"] for r in manifest["repository_files"]})
+            self.assertGreater(sum(p.stat().st_size for p in inputs.iterdir()), 58_200)
+            self.assertTrue(all(p.stat().st_size <= catalog.MAX_INPUT_BYTES
+                                for p in inputs.iterdir()))
+            result = {"sections": [], "repositories": [proposal(r["name"]) for r in recovered]}
+            enriched = catalog.apply_enrichment(snapshot, result)
+            self.assertEqual(sum(r["enriched"] for r in enriched["repositories"]), 20)
+            for invalid in (result["repositories"][:-1],
+                            result["repositories"][:-1] + [proposal("unknown")],
+                            result["repositories"][:-1] + [result["repositories"][0]]):
+                with self.subTest(invalid=invalid[-1]), self.assertRaises(ValueError):
+                    catalog.apply_enrichment(snapshot, {"sections": [], "repositories": invalid})
+
+    def test_empty_batch_writes_only_manifest(self):
+        snapshot = catalog.prepare([], empty(), curation())
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "evidence"
+            catalog.write_enrichment_inputs(output, snapshot)
+            self.assertEqual(list(output.iterdir()), [output / "input.json"])
+            self.assertEqual(catalog.read_json(output / "input.json")["repository_files"], [])
+
+    def test_size_preflight_checks_serialized_bytes_before_writing_any_input(self):
+        snapshot = catalog.prepare([source("first"), source("second")], empty(), curation())
+        for field, value in (("readme", "\U0001f600" * 8000),
+                             ("readme", "\\" * 8000),
+                             ("sections", [{"description": "\U0001f600" * 8000}])):
+            oversized = copy.deepcopy(snapshot)
+            if field == "sections":
+                oversized[field] = value
+            else:
+                oversized["batch"][-1][field] = value
+            with self.subTest(field=field, value=value[:1]), \
+                    tempfile.TemporaryDirectory() as directory:
+                output = Path(directory) / "evidence"
+                with self.assertRaisesRegex(ValueError, "exceeds 16000 bytes"):
+                    catalog.write_enrichment_inputs(output, oversized)
+                self.assertFalse(output.exists())
+
+    def test_size_limit_accepts_exact_boundary_and_rejects_one_byte_over(self):
+        snapshot = catalog.prepare([source()], empty(), curation())
+        repo = snapshot["batch"][0]
+        repo["readme"] = ""
+        overhead = len((json.dumps(
+            repo, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"))
+        repo["readme"] = "x" * (catalog.MAX_INPUT_BYTES - overhead)
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "evidence"
+            catalog.write_enrichment_inputs(output, snapshot)
+            self.assertEqual((output / "repo-01.json").stat().st_size, catalog.MAX_INPUT_BYTES)
+            repo["readme"] += "x"
+            with self.assertRaisesRegex(ValueError, "exceeds 16000 bytes"):
+                catalog.write_enrichment_inputs(Path(directory) / "oversized", snapshot)
+
+    def test_existing_directory_and_excess_batch_fail_closed(self):
+        snapshot = catalog.prepare([source()], empty(), curation())
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(FileExistsError):
+                catalog.write_enrichment_inputs(Path(directory), snapshot)
+            snapshot["batch"] *= 21
+            with self.assertRaisesRegex(ValueError, "batch limit"):
+                catalog.write_enrichment_inputs(Path(directory) / "evidence", snapshot)
 
 
 class CatalogTests(unittest.TestCase):

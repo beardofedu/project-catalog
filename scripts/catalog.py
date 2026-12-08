@@ -22,6 +22,7 @@ MAX_REPOS = 1000
 MAX_BATCH = 20
 MAX_README = 8000
 MAX_JSON = 20_000_000
+MAX_INPUT_BYTES = 16_000
 FALLBACK = "No repository description is available yet."
 MAX_REASON = 300
 ROOT = Path(__file__).resolve().parents[1]
@@ -389,6 +390,28 @@ def render(catalog, curation, template):
     return template
 
 
+def write_enrichment_inputs(output, snapshot):
+    batch = snapshot["batch"]
+    require(len(batch) <= MAX_BATCH, "Enrichment input batch limit exceeded")
+    files = {f"repo-{i:02}.json": repo for i, repo in enumerate(batch, 1)}
+    files["input.json"] = {
+        "collected_on": datetime.now(timezone.utc).date().isoformat(),
+        "sections": snapshot["sections"],
+        "repository_files": [{"file": name, "name": repo["name"]}
+                             for name, repo in files.items()],
+    }
+    encoded = {}
+    for name, value in files.items():
+        data = (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+        require(len(data) <= MAX_INPUT_BYTES,
+                f"Enrichment input {name} exceeds {MAX_INPUT_BYTES} bytes; refusing to truncate evidence")
+        encoded[name] = data
+    # A fresh directory prevents stale files from entering the agent artifact.
+    output.mkdir(parents=True)
+    for name, data in encoded.items():
+        (output / name).write_bytes(data)
+
+
 def collect(output):
     current = read_json(ROOT / "catalog/catalog.json")
     curation = read_json(ROOT / "catalog/curation.json")
@@ -405,11 +428,8 @@ def collect(output):
         cached = json.loads(base64.b64decode(pending["content"], validate=False))
     snapshot = prepare(discover(), current, curation, cached)
     output.mkdir(parents=True, exist_ok=True)
+    write_enrichment_inputs(output / "evidence", snapshot)
     write_json(output / "snapshot.json", snapshot)
-    write_json(output / "input.json", {
-        "collected_on": datetime.now(timezone.utc).date().isoformat(),
-        "sections": snapshot["sections"], "repositories": snapshot["batch"],
-    })
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
             stream.write(f"needs_ai={'true' if snapshot['batch'] else 'false'}\n")
