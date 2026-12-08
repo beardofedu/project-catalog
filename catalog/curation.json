@@ -1,0 +1,62 @@
+{
+  "sections": [
+    {
+      "id": "governance",
+      "title": "Governance & assessment",
+      "description": "Guidance and tools for thoughtful adoption and review."
+    },
+    {
+      "id": "training",
+      "title": "Training & productivity",
+      "description": "Resources for building practical skills with Copilot."
+    },
+    {
+      "id": "creative",
+      "title": "Creative example",
+      "description": "A playful example of adapting Copilot to a different kind of work."
+    },
+    {
+      "id": "other",
+      "title": "More projects",
+      "description": "More public repositories and useful starting points."
+    }
+  ],
+  "repositories": {
+    "awesome-copilot-governance": {
+      "title": "Awesome Copilot Governance",
+      "kind": "Guide",
+      "section": "governance",
+      "description": "A practical guide to policies, settings, and guardrails for GitHub Copilot. Use it to plan responsible adoption and check how governance controls work."
+    },
+    "awesome-github-governance": {
+      "title": "Awesome GitHub Governance",
+      "kind": "Guide",
+      "section": "governance",
+      "description": "A field guide to governing GitHub Enterprise, GitHub Actions, and GitHub Advanced Security. Use it to explore policy choices, ownership, and ways to verify controls."
+    },
+    "github-enterprise-assessment": {
+      "title": "GitHub Enterprise Assessment",
+      "kind": "Assessment tool",
+      "section": "governance",
+      "description": "A local dashboard and command-line tool that combines read-only GitHub evidence with a questionnaire. Use it to identify improvement opportunities and create prioritized reports for human review."
+    },
+    "publish-solution": {
+      "title": "Publish Solution",
+      "kind": "Publication toolkit",
+      "section": "governance",
+      "description": "A toolkit that turns a publication request into a risk-based readiness plan for a solution repository. Use it to organize controls and evidence for human review before handing off to a separate deployment process."
+    },
+    "github-copilot-professional-productivity-training": {
+      "title": "GitHub Copilot Professional Productivity Training",
+      "kind": "Training",
+      "section": "training",
+      "description": "A one-hour, VS Code-focused training on using GitHub Copilot for personal and small-team productivity. Use its facilitator guide, demonstration, and learner materials to practice building and reviewing a reporting workflow."
+    },
+    "awesome-dnd-copilot": {
+      "title": "Awesome D&D Copilot",
+      "kind": "Creative toolkit",
+      "section": "creative",
+      "description": "A collection of Copilot instructions, agents, and templates for Dungeons & Dragons campaigns. Use it to create worlds, maintain campaign notes, and prepare or run sessions."
+    }
+  }
+}

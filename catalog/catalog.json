@@ -1,0 +1,1947 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "id": "governance",
+      "title": "Governance & assessment",
+      "description": "Guidance and tools for thoughtful adoption and review."
+    },
+    {
+      "id": "training",
+      "title": "Training & productivity",
+      "description": "Resources for building practical skills with Copilot."
+    },
+    {
+      "id": "creative",
+      "title": "Creative example",
+      "description": "A playful example of adapting Copilot to a different kind of work."
+    },
+    {
+      "id": "other",
+      "title": "More projects",
+      "description": "More public repositories and useful starting points."
+    }
+  ],
+  "repositories": [
+    {
+      "name": "_example",
+      "fingerprint": "13bef8dcebc13949e0f492ec2ffc62f6c2c481e66c072bb478366cf0e6827f44",
+      "description": "This is a repo for the Suncoast Craftwork",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "ad-command",
+      "fingerprint": "80043d4c54b573763b692cf1b9d840493ad76c852de42f939e18d6bbb6537c69",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "agency-jekyll-theme",
+      "fingerprint": "0fe04624e9d2858a06580e91b45c644efd82ab536def3f57e11fbe03b76b2dca",
+      "description": "Agency Theme for Jekyll",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "agentic-workflows-projects",
+      "fingerprint": "5e1c85771705c90e264e1156252e5be1c0f0754a6b975f56b0a16abe85a15f34",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "album-example",
+      "fingerprint": "c18f0b5f67ee6cf69786551cc783edd12d7fbc6aba9bb1c171915908a6c16444",
+      "description": "example of a bunch of stuff",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "another-example-repo",
+      "fingerprint": "9d458c36e5add57b216835b6c51b60d5e2147a3c843414290ebdc09c7eece533",
+      "description": "Another example repo",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "ansible",
+      "fingerprint": "00f42fd11b18ebdd1bf96aad59db3e5f615109fd5a4a8ca34b2ba8dccd4b4d51",
+      "description": "Ansible Library for Commvault",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "apr-09",
+      "fingerprint": "d8aaa6d9d0479ae51a84216fa03218c0a01a4ab67620c555e1743e7f253fbb05",
+      "description": "Let's learn about Git and GitHub",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "arc_quest",
+      "fingerprint": "ce8f078c71bc9b63ef01f6a682a46ddcf5ad971090247dce69861ddf1bb6764b",
+      "description": "Arcadia Quest Deck Management",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "arcade-cabinet-events",
+      "fingerprint": "7c8a853db2e6fb142d8f5c61cde2dca5581ecae57c70b3a6a2627aa0e956bf56",
+      "description": "A community-powered browser arcade: submit open-source GitHub games through issues.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "atl-meeting",
+      "fingerprint": "fa6c769f9f69c0dab1c9565459673b932f55a6dd7da75c1c6bd97046e2bd6e74",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "auto-teamadd",
+      "fingerprint": "c4a0c4b450c822abdef6d1ad7cdfcb78e02eba6dd455f2513a9a5e85f7077afe",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "awesome-copilot-governance",
+      "fingerprint": "a796744037eb59154f747b7247a43ade7f54aa157ee00a12f96d1f5f1eda99a1",
+      "description": "GitHub Copilot governance controls and managed settings generator.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "awesome-dnd-campaign-playtest-example",
+      "fingerprint": "99fd886ba5e8c79d5708ff6c47c3248881033ae3f5009c6ab021fb60a475c667",
+      "description": "Example GitHub issues filed by the awesome-dnd-copilot Campaign Playtester",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "awesome-dnd-copilot",
+      "fingerprint": "1c62885c0220df0f472407f7daaabf4eb8e67ccc58cd00933018decae2207fad",
+      "description": "A repo where I add cool AI stuff for Dungeons and Dragons",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "awesome-github-governance",
+      "fingerprint": "6f88313b6c731640f56bc20c28da16b9bcae6d2dbee6d07b7298b6e29c2a9c2b",
+      "description": "Practical governance for the GitHub Enterprise platform, GitHub Actions, and GitHub Advanced Security.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "azure-agentic-downstream",
+      "fingerprint": "1769f4fea77e50749a26a761229512c6a844699c52f15f47a7fc2f4a28fa3c1d",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "azure-oidc-demo",
+      "fingerprint": "f061198efbb413a1a6a153632bf6a3c2a34355a4fefa7a35630aca101c0a96e6",
+      "description": "Demo Azure OIDC connection",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "bananas",
+      "fingerprint": "4df335eb6252baa2964a12d4737eb2ea74e8d264cc3da8d4de7d124267c4d60e",
+      "description": "who doesnt want a repo named bananas",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "bear",
+      "fingerprint": "3a81493032a5551f6c35974d87368353ffa8c6edb6ed9e64bf26517dacec58ab",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "beard-plays-with-actions",
+      "fingerprint": "ef98524701d6a9d39a67a154812df5bbca2968851ed0ee399bfda5f8f128dbde",
+      "description": "Just messing with actions :tada:",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "beardofedu",
+      "fingerprint": "3519f7039a84485c68f420ad35a79bc101981944892295856777fec5452ed991",
+      "description": "My GitHub profile README",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "beardofedu.github.io",
+      "fingerprint": "788fa93d0fd3be1b912a1208046f8847ce30224e4134631f9a2ad4ecc2a6f9c7",
+      "description": "My Personal Webpage",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "beards-enterprise-agent",
+      "fingerprint": "142408320e0393d6c9869f4b488dd9ee449e9d208712590543df5515234386e2",
+      "description": "Enterprise custom Copilot agents",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "big-files-lfs",
+      "fingerprint": "2856d6cfdf3a9ff6f61141e118d069e3f958665ec5d5f398335972bad13197ce",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "boop-gregors-nose-test",
+      "fingerprint": "7e876260ca2346ad5c53b87efa747f6e6befe82a87a316e0a9b386bfb2d92033",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "branch-protection-test",
+      "fingerprint": "eccbd65fc39863add9096725396a654c64c9fce89220f09fa84240869666d221",
+      "description": "A repository to test branch protections",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "brian-image",
+      "fingerprint": "699ef0e59f82a7da1a39f4e611b86ee8be906d493a818c74a5998b9910b0c027",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "build-vm-image",
+      "fingerprint": "f412550f4156862309660fb6adee1634a9290995891cda0f471ab606deb8df84",
+      "description": "A repository based on https://github.com/Azure/build-vm-image to build a VM with a GitHub Action",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "building-from-template",
+      "fingerprint": "8e235a23b3c2ed45849b59d3f4957f58d805cf4230fdd32cd51349dd2dfd7a99",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "calculator",
+      "fingerprint": "7d27ea6a1d34a464289bad6658ae237b669985836cbbc9d6cf7e44d42ee97c49",
+      "description": "A node.js demo application",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "caption-this",
+      "fingerprint": "969b3a167430fda70dc3a6f63e3533e382d407103703b12cb6efb65e29092955",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "caption-this-1",
+      "fingerprint": "9933fce5c54925d508e8c03a872cb2190697788e4570c3091013c70deb82a81d",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "chicago-dev-days",
+      "fingerprint": "7914b7f2dafc01a4cb023934451399062f7efa2142424126f5a0a1c0c8aa11a7",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "class-notes",
+      "fingerprint": "bf089912684650147a538e1381840d41edb0437318f182b964cccaa3bb4ac8b0",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "cloud-run-github-action",
+      "fingerprint": "fa411e84f1caecb2a86b28bf9bc724e9ecb7f0f3470da6c5da93f0cbe499041c",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "code-scanning-javascript-demo",
+      "fingerprint": "9f2adb5b5917bd61bc2cb223f5f6473bbbe41bfb60380cae1ac33f4409ea35bc",
+      "description": "GitHub Code Scanning Javascript Tutorial",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "codeowner-test",
+      "fingerprint": "ef12570644d9072b9d1d80e687a8235dba07e733c62a1a13163b83ae67b77cee",
+      "description": "testing codeowners on multiple branches",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "codeowners",
+      "fingerprint": "17599004f918635a168303a338b1c49b282c57fd0cb44308360d3c5eaaa3d151",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "codespaces-demo-sep",
+      "fingerprint": "79e1374d24986f194a25a4665d856c241c0bf30b1351eaf9425992f32661d9cf",
+      "description": "Codespaces DevBox demo: Copilot, Claude Code, internal API/AI gateway access, hardware profiles",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "commands",
+      "fingerprint": "f707ec0029af1e57d45e6480cd03e6c494e6ef11fcfe894f0a0a262ecebc7e44",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "commands-27",
+      "fingerprint": "b218d2b18d52429b98cee612d85100b029a2e8c33373965ec4ae617efb40be1f",
+      "description": "example repo for git commands",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "conference-trail",
+      "fingerprint": "d5e55f0c2352266a9f57698de192ae95adf60cd503451394f79440a3e88ec545",
+      "description": "An Oregon Trail-style satirical journey from GitHub Universe to AWS re:Invent to the East Coast",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "Conflict",
+      "fingerprint": "c6d847d65187617ae4fbb26cd62cac93d19c95b7c15a7b545ae09ee4e99cdd1d",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "conflict-practice-beardofedu",
+      "fingerprint": "c3ed11143a6ea3a6c514fca17d221506fd3b7c6bdc9b0b04a828ded35c0408a0",
+      "description": "Let's resolve some conflicts.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "copilot-agentic-updates-deck",
+      "fingerprint": "44aef085017ab248f51b8b182b3ad882aa250d7e7d71b0b18917b84ca9281882",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "copilot-calculator",
+      "fingerprint": "dd5440395fea2f98416fb6a3fadeb41b3d82c6f3bde6bdba0ccc5fc585aeba5c",
+      "description": "GitHub Copilot vs Anthropic API cost comparison calculator",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "copilot-cli-fun-times",
+      "fingerprint": "144635fed43ff5853ba939c2337df706c6b955a5de0e53299ff7938ed60b8b51",
+      "description": "just a repo for copilot cli stuff",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "copilot-power-hour",
+      "fingerprint": "a38307c1cb3610eb154f33bf6bff742da0b2695e312b170d7502048ad4d7576c",
+      "description": "GitHub Copilot Power Hour \u2014 1-hour team training presentation",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "copilot-user-dashboard",
+      "fingerprint": "d5e59044afa2a5f0f15a6a5f991076ff3dba0eed8637742439c0321b0b0e674e",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "curriculum-patchwork",
+      "fingerprint": "9b709eed8d90e63a39586468f33f2a9974784e8bb48490af3b43151fcd18253a",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "cvpysdk",
+      "fingerprint": "48d51874a5f084c4f1fedc194d962ba9ef40468ce7f31984e7a609f6fabb7c15",
+      "description": "Developer SDK - Python",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "cya-rpg",
+      "fingerprint": "3486902417f9b1aec55cb1a7716c1d0c7ebe1b915c3233d360f8b640c5b7829f",
+      "description": "A Lone Wolf-style choose-your-own-adventure RPG with four classes, stat checks, and an animated d20",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "db-sample-schemas",
+      "fingerprint": "bd4caf1d1ff6fce23867daa7e71bae6beb0bf072c3bd16957addd53bed187a32",
+      "description": "Oracle Database Sample Schemas",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "deleted-branch-test",
+      "fingerprint": "741c1ecf954f687674fce3ab4d0ccf3325bc4f0822c6a71442dbd312bcfeedcf",
+      "description": "do commits still exist if the branch is deleted?",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "distributed",
+      "fingerprint": "b42e14ad9f50a560904553848668cb5fb0643f73fa2310efbc6a376ceb5c2e39",
+      "description": ":thumbsup: Easy to use and beautiful restrospective tool",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "dnd-level20-players",
+      "fingerprint": "0a53512bf4666f55a447d3a210572287d28caabdf0508b11b549ab7ac3ca0ae3",
+      "description": "repo for the players to enjoy life. ",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "docsify",
+      "fingerprint": "d761741e866d4a85f2a45f431b953a5dea41cfe37b7a677c5e4048fc1be8daf1",
+      "description": "\ud83c\udccf A magical documentation site generator.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "docsify-template",
+      "fingerprint": "ca1510df95a891b3f05123bf3b76194a140881f9f386bfd77be6990ccfb018ad",
+      "description": "A repo for me to create docsify-based docs projects in a consistent fashion",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "dotfiles",
+      "fingerprint": "0b4cff34fa16507ac265e2d631182ed7129fabe09b8b30e2e12f5757e00a8010",
+      "description": "stoe \u2764 ~/",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "eclipse-example",
+      "fingerprint": "997dec5fe8e8ba94e9ddc46d375a27f586f1fd8563125282078bf1c8c1774cd2",
+      "description": "Just a repo showing how to Eclipse the GitHub Flow",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "electron-weather-WIP",
+      "fingerprint": "2e7d82454c28933a7dd0aec2ee9555dee3039473ca2c1110c39c86ca9deb1e4f",
+      "description": "A place to test the weather app without dirtying our history",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "enteprise-settings-dashboard",
+      "fingerprint": "24912c316ff1ed78d05f01ae391029c289695ec447d5a34f47c7f22adb71eba2",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "everyone-july",
+      "fingerprint": "195e3f61399a056d8e0009d3b9ac89c865148ec223fde49786f7814dc20fbb2c",
+      "description": "A place to learn GitHub and working locally with GitHub Desktop",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "example-from-template",
+      "fingerprint": "8433539c1f036bd5955e696c89b013bba151f91d52bdfc9bea7e77e286b83fe4",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "example-repo",
+      "fingerprint": "77104857257aa3e0602486f74f0397839586c067e104dc8ad01d9d7fa459abbf",
+      "description": "This is just an example repo",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "example-repo-labels",
+      "fingerprint": "6b1709a431d6e78781755af62cd343dc01ebfd4ebcea12ebc11ba939022fdb92",
+      "description": "just a repo using the labeler action",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "example-repo-march",
+      "fingerprint": "dfac85bc27e67d2f749199773138fe4b0303fba2b8e4ced7044a4bf1de50f08c",
+      "description": "new description",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "example-repo1",
+      "fingerprint": "bda7b071bd92dffc0294b7021ad4db355c8799c7ee909ea14630b590681a2606",
+      "description": "example-repo 1",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "example-repository",
+      "fingerprint": "6f7bc28ecf5cc8def9f1d365a9299868886e727c95c9b1d226819b34fe24df43",
+      "description": "This is an example repository description",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "example-template-repository",
+      "fingerprint": "a58fbdaae1666279091efdb35d2bbd28ae1d3ecca6c1d43ce62fc9ae78359f8c",
+      "description": "A template repository for testing things",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "example-wip-probot",
+      "fingerprint": "de809a79487cdfa71f31578704b670f92e8531547a4e1704804ded574a762dc6",
+      "description": "An example repository with the WIP Probot bot",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "feb-recipes",
+      "fingerprint": "1dedea04f0ddb17d7fef985f87384689f016f304d0149558f79d8d8fbbbc09d6",
+      "description": "A repo to explore workflows",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "ftc_app",
+      "fingerprint": "728d5e0f027fc663fcff83c0822f3264647377b29b24fd050d55c926ad94c1e1",
+      "description": "FTC Android Studio project to create FTC Robot Controller app.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "game-class",
+      "fingerprint": "42ae2fcb9097390c03474eef491e865abfddca86ce74ca702d9cd0c4a9d5d6b5",
+      "description": "A fun way to learn about Git and GitHub",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "getting-started-github-apps",
+      "fingerprint": "9b1c5626fc13701ddc32c5540ce4fbdb6869d25293fcc94669efc1c25bbf83d1",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "gh-docs",
+      "fingerprint": "09f620a2768cc456d3cfc58f05bb2a384549b94b59fc6729416f83247082084c",
+      "description": "Repository for GH for Docs webcast",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "gh-games",
+      "fingerprint": "bca1ed4e56c5b35f519fe53b7856375da802709ba8c40b1c3502b32d5826e867",
+      "description": "My version of the GitHub School GitHub Games repo",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "gh-page-test",
+      "fingerprint": "e7c779c5b277f449afd0087bda74c69d6f4026ca6beb87b018781a5050f7b645",
+      "description": "looking at new themes",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "ghll-01",
+      "fingerprint": "f6e295abc359a48052ef3b451e408f8d64a85a7a965208e0dd6fa9ce0e4b52f5",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "github-actions-continuous-delivery-azure",
+      "fingerprint": "c3c0f44267ab7efec33687c77ccfca844347a7e1698c6844906a9d3d5311b309",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "github-actions-for-packages",
+      "fingerprint": "4db2dad4db3be2732fbb763d1c3c27cceb0044c53c27bbcaabc9bd1fe0243e92",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "github-audit-log-monitoring-add-on-for-splunk",
+      "fingerprint": "0ca2e618f5f160fc0b43bdc0dd68f1ad3c7caf982a8563447cbcd6b13e5d2507",
+      "description": "Splunk Add-On to collect audit log events from Github Enterprise Cloud",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "github-copilot-example-files",
+      "fingerprint": "bbc42ff840c1950a9d0825d9d200f564536677c082a92d63715440611b2f3356",
+      "description": "Examples of the different customization files you can create for Copilot",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "github-copilot-professional-productivity-training",
+      "fingerprint": "438bde2dfd1c5fddb3afe789a7ac30cfeec37a8960f439f1e8b8422562e4fdba",
+      "description": "Outfitter with Microsoft \u2014 Build the Capability with VS Code and GitHub Copilot Agent Mode",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "github-enterprise-assessment",
+      "fingerprint": "bb4cfcab8e3c5f03a996f2d1de4c743474b7c874dd9c1b9f413e562dcb74d366",
+      "description": "Local-first GitHub Enterprise assessment aligned to the GitHub Well-Architected Framework",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "github-games",
+      "fingerprint": "4aac85865d9fb0923255324ae0d9739abffea7027697783c9ecaf81047383504",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "github-games-ankithmjain",
+      "fingerprint": "75c05772b891ad724c52ec000bc73237e3acd7480a4c3d369c12e8bf1af13409",
+      "description": "A fun way to learn about git troubleshooting.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "github-games-beardofedu",
+      "fingerprint": "ccaa490c533c9d25a0afa12ce24582ad81449fc1fa0c063d51f0ded4a2d876f9",
+      "description": "A fun way to learn about git troubleshooting.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "github-games-gr",
+      "fingerprint": "b332d509decf76b086105ff85e81a56d6e72e2844a608361dd98c969000cd52d",
+      "description": "Template repo for github-games. Primary purpose is in-person training. Bugs are intentional so we can fix them together.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "github-is",
+      "fingerprint": "ebcd261849d8926d23f3b98f97422f59fe814c912e06d80c0e2e0ee7100bbce4",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "github-issue-templates",
+      "fingerprint": "bec643cbf4386e10752041e4ffa0f82756c00c280408c6aea6e8d5c47f99e651",
+      "description": ":symbols: A collection of GitHub issue and pull request templates",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "github-move-1",
+      "fingerprint": "1827308270c793255ef4468ccdbc1f382974418061cd3e9c1225953e9dd1596f",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "github-slideshow",
+      "fingerprint": "6937b28da10a600c1049bd4adebdb30a60ed8644fc9b35bcccf9bb8a84d42c69",
+      "description": "A robot powered training repository :robot:",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "githubteacher-hubot",
+      "fingerprint": "769069230cf7ded7297ae00326aef4bfe922758c531d2860b13564b9864f01bb",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "graphql-filler",
+      "fingerprint": "17f1b2963c44d3a1f8b5c7f79b48087cfe66cdb10ffaaebee0074a987a8862b2",
+      "description": "Just a repository to contribute to because why not.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "graphql-workshop",
+      "fingerprint": "d6d841d5e3bd3f132ac8dfa5c77605a0d1a76e79ce4b0e94c31a2a43f4b7def0",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "grimloc",
+      "fingerprint": "79ff34d59dd3792533defd33d686118520742bddfd9501a3815281d25a19fb61",
+      "description": "a repo for grimloc",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "hackathon-winners",
+      "fingerprint": "9a24066e277c3737db09c59c5f87f5d13d86ea03241f05c77a10a10386eb19ee",
+      "description": "Tongue-in-cheek training: How to use GitHub Copilot to win your company hackathon",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "hello-github-actions",
+      "fingerprint": "c3f2b25915ffc7e2194cb79f3c0989d426a5f0017b557bce51efe56b28dc8914",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "here-is-another-one",
+      "fingerprint": "106ec94bd85a41c7b16c27850e009737c9f85235c04d477f42de626ea8258d70",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "HTML-ImageSlider",
+      "fingerprint": "e84f196cf24ee977c815d6f999fa3eb20a222ebf1e6b69550710c85d23d86f08",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "i-hate-everything",
+      "fingerprint": "c422f8976ecca31824c7932e7cec02501119430b4df1759573eea74c7b835fdd",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "iac-tutorial",
+      "fingerprint": "d3f93d4deef7a6ff34459287ee047d18ff9c92d11d270a2edf6cfe3f3bbe35e8",
+      "description": "infrastructure as code tutorial",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "im-amazing",
+      "fingerprint": "acf520033fa1408d0bfe6674c038fdc6103d2a283b049fa4f9c6dd408a047099",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "ima-blog-fam",
+      "fingerprint": "d90a27d53ca99bf5ad2f943ce2715af7be9decdcb5fee171c140a4cec2e73059",
+      "description": "im a repo everyone",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "include-example",
+      "fingerprint": "5941c9fa95f07398b86a1b8b1ba772caf525b2807b03cef1d7c37b2af6451b0f",
+      "description": "using a jquery load on github pages",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "innersource-template",
+      "fingerprint": "9b6f12e6965628ac62d5b6f273733b3b3ca78219593a6ad9950e8fd286eaad40",
+      "description": "A Boilerplate project with the basics for an innersource project",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "intellij",
+      "fingerprint": "9edf5fe2ae2aa98245e730cf964e61bbd4557d4e9bd80dbd6e66f03e35f68feb",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "it-summit-copilot-bootcamp",
+      "fingerprint": "78f334d06e9b2341442a4a8d79523720e10a598f333e0f4cbc42daca7b7abd59",
+      "description": "IT Summit: Accelerated Copilot Bootcamp - Fundamentals to Advanced",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "it-summit-copilot-chat",
+      "fingerprint": "61b796ccfab9ea34668031c87e65fa1e57142138329177d38437fabfcfcef974",
+      "description": "IT Summit: GitHub Copilot Chat - Your AI Pair Programmer",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "it-summit-copilot-enterprise",
+      "fingerprint": "586f68e6a9181f24dbd053d5a4cee370a006a0b2b5d52aa783e37a8e10f0d908",
+      "description": "IT Summit: Enterprise Copilot - Secure, Productive, and Scalable",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "JavaScript-Snake",
+      "fingerprint": "ff832fc5839dc0f2563e95a0dd589a10ca60de6ecefdc10d966076029c79108a",
+      "description": "The game of Snake written in JavaScript.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "js-koans",
+      "fingerprint": "8d558aa01eb948c04f673c20b1a6586af2b5a2a5eae9894abe4d1249d545ac7b",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "jubilant-potato",
+      "fingerprint": "d94b10e96e731f919d4cb275db77b63abce76c56974e62a68e4e3802d7c09a78",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "lfs-example",
+      "fingerprint": "932348949019e9e045290737f1db6f12b26c8d3e3ba5791ac7d6ad1f227c65d7",
+      "description": "A repository for showing off how to use Git LFS",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "loading-screen",
+      "fingerprint": "83f92b0c7b240362d754dda35b04333366efa9e43054a5c3b7626fe81b898d26",
+      "description": "A customizable loading screen for trainings",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "locked",
+      "fingerprint": "a9fa4432695997acee88a1d785b4d541bd9e901bfb2f8aac592bed9d6a2b8931",
+      "description": "idlkjfhsdlf",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "lol-dmc",
+      "fingerprint": "90fb61a9566097ba0ab41e778c2833c8abd7fd82ca4f108160503b703ea2c005",
+      "description": "example of git --bare",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "lol-example",
+      "fingerprint": "cca48d65239ee80618f29b0462e51de639d0559bb4f55419445c569ec6e6d991",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "lol-from-template",
+      "fingerprint": "8d2bf420e603201b98e63aec562363f9f24cf7e1f0196a8c493ed8675dbd3c46",
+      "description": "user authentication",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "mall-mayhem",
+      "fingerprint": "bfad755c46b0b173a7c482b1ec015f5afdcdd69a2d6c54ae7bb94f7caf8a1128",
+      "description": "Neon 80s/90s mall shopping race board game (Phaser, GitHub Pages)",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "mayz-banned",
+      "fingerprint": "7c8751affa7c0bd8be809ef0ac0b74b3f65d05cd4c72d617967435dbae9acd15",
+      "description": "lol lol sellas",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "memefab",
+      "fingerprint": "f4bb85ea33de0893caf23968800ea276709ce2c926a09f08dcbcece17e37ea74",
+      "description": "Fabricate Fabulous Memes",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "merge-conflict-resolution",
+      "fingerprint": "2564c37c7490cb5ada7c5b67c32eea79dcf2be331ae8bf6a8fb1ca43d482e45e",
+      "description": "Merge conflict resolution example",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "mermaid",
+      "fingerprint": "eaeb3536083bdebf3be3a1eb89e4bf31f3513b6cdc56dbfd31ac6e7a6aec2a13",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "mermaid-1",
+      "fingerprint": "ef73a0db3966c64c792bc4e010190f03ea47b9b3191bb9a13145c101205ef615",
+      "description": "Generation of diagram and flowchart from text in a similar manner as markdown",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "minimal-mistakes",
+      "fingerprint": "b0f434f0cae2f4efed5b44fea6105074e6328c1e25141179eb3f5fb1009eb15f",
+      "description": ":triangular_ruler: Jekyll theme for personal sites, blogs, and portfolios. Two-columns and extremely flexible.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "mn-things01",
+      "fingerprint": "4edc1b742ae40277e37335a3c0d76e1d4493cdcd1790904ec2afac2d4b7c5209",
+      "description": "messing around",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "my-resume",
+      "fingerprint": "964b17e53c4c3e0497f1db6d8323001e4b77e66141ddd762ff6ee4ad5672a116",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "mythicpl.us",
+      "fingerprint": "9d9d16f85ed681703af4249c0485655dd3b1f27c00927593e65a8ef7ce675feb",
+      "description": "m+ lame-o site",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "nano-1",
+      "fingerprint": "9f80713bc2bb00bf9c124ccaa83fe4d55d48031a3e94d6aa5a3b662d6212cb50",
+      "description": "repo for nano 1",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "nano-2",
+      "fingerprint": "12c4b0e393ef44362e317864a6c7da21e3e9698281395793e59f7be4b682af69",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "new-repo-thing",
+      "fingerprint": "e81414f2396b61281120def15b4df4195f326fec90678802bdf093c8c4e49e7a",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "no-big-files",
+      "fingerprint": "2fa502dda1892923f8be2b7bc42be8f5df4796f7ae537215bbb5c17116aecb7b",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "node-js-getting-started",
+      "fingerprint": "3b70d6be22893f9f47696415f4fa1b1f880f8ac132ebc517ca8ac7c8de37a867",
+      "description": "Getting Started with Node on Heroku",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "on-demand-merge-conflict",
+      "fingerprint": "5dc75539d17190f3d36802214c0920c2c2b5e3b1b67046fe2304858ea2b6b51a",
+      "description": "Repository for the Merge Conflict course",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "oss-workflows-lab",
+      "fingerprint": "ca6638916de8eee9d61e8b484e0b1471466d31fcf349e6f4926a2bd2a04e68cf",
+      "description": "Template Documentation for OSS workflows in an Enterprise ",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "our-issue-template",
+      "fingerprint": "ddcc49db702bb959381b8a3e1946374918e2cc892f6c0a00d6270e1e55531c0c",
+      "description": "This is a repository to create an issue template",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "polygons",
+      "fingerprint": "52643d2ebbaa5793565d07f82f3d35a156862ca8aad770361fd665e4ac1410fe",
+      "description": "submodule for the subs repo",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "pr-dashboard",
+      "fingerprint": "5d5dc72c423b81ec297bb4a29fe11e4431264bb5c13cdd27b12b70b0cdc2da76",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "practice-repo",
+      "fingerprint": "f864f3e20c3f4176224abd128b081612f5083c3c86c4086b53062ddecdafad94",
+      "description": "Just a practice repository for advanced Git commands",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "probot-prevent-public-repos",
+      "fingerprint": "adf42defc0b821297f3a854ef6587fdf79fad61254ca622a157411e25bc807db",
+      "description": "Probot App to Prevent Public Repositories in an Org",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "project-catalog",
+      "fingerprint": "358235411c8ad08f6042619247ce8cc2388c232f36809318195c124c2913017b",
+      "description": "A catalog of public projects, tools, and training resources by beardofedu.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "publish-solution",
+      "fingerprint": "d5b9f70df97310711051229d7492e14a2392ef4d80300d51e22716871fe16cbd",
+      "description": "Path-to-production toolkit: turn citizen-developer, AI-built apps into secure, cloud-ready solutions via tiered, auto-generated issue checklists.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "pyaedt",
+      "fingerprint": "ba4e3074b084a42cedc760f87cd021268398cc7a18145aa067aa4172c6626dd2",
+      "description": "AEDT Python Client Package",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "python-sql-exercise",
+      "fingerprint": "27a326d9c50f4f648e38e0301b3c2a86a0eff19b969dcbb3fdbc93b07d7edb0a",
+      "description": "A repository for a project using Python and SQL",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "reset",
+      "fingerprint": "605d1b60cdb219783d9c48ae86a9084b0d6b9400e88e83dc08adb172473451c0",
+      "description": "this is a repo for my awesome reset project",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "reset-repo",
+      "fingerprint": "4ae504b5be99b5bf0c7d6c14e7bcf393300d56225042f5405c7065f0d4eb8a22",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "resume-template",
+      "fingerprint": "9347802e069b5341958cf104fa59b86b133fe47b9cdea7cdb0c48fac0fd73ab1",
+      "description": ":page_facing_up::briefcase::tophat: A simple Jekyll + GitHub Pages powered resume template.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "revert-this",
+      "fingerprint": "1547016ad6a549e952f24c19389866fbc8e55e98015846c7a7a593b51a3e0083",
+      "description": "revert example",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "roboticon",
+      "fingerprint": "c21b173124939f75c6de3cdf1e067b0e7c3715111f32eac878cdd0f859676a5b",
+      "description": "Repository for the morning session of Introduction to GitHub",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "sampledoc",
+      "fingerprint": "16f15945a1137d0a7ada70bc5436e0c01d243f585c35a475393ff416c02ddd27",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "SanFran-Trip",
+      "fingerprint": "ef45d84967fc928439fbebe95d912f5ffaf6212e9bc14eceac6f12e5f20340ab",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "sbom-dashboard",
+      "fingerprint": "aceba2b08f135a793cadade9d41a96b836d6a53a977c3eb49fde2c89d8d543c1",
+      "description": "SBOM dependency dashboard \u2014 reads SPDX 2.3 SBOMs from GitHub repos and displays a unified view",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "sbom-example-node",
+      "fingerprint": "2d3be842e0508d739f2d3d66864fdcd670f2d4bd9bcd6d48b9b33758a62d0ba8",
+      "description": "Example Node.js app demonstrating GitHub SBOM generation via the Dependency Graph API",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "sbom-example-python",
+      "fingerprint": "211cae8f27fd31aeb4c4974689c06ff83105441a7d47ebf622f114112f4aacdb",
+      "description": "Example Python Flask app demonstrating GitHub SBOM generation via the Dependency Graph API",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "scrap",
+      "fingerprint": "d1ccc6412eb8aada4eaa4ece67a45944dd833703f3d5881fd54afd74d550f93d",
+      "description": "testing stuff",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "settings",
+      "fingerprint": "7adfa060e33fb4fb57f60dd1d0f147a0d5ade2540ec99bff03ba6516c2c04df6",
+      "description": "Pull Requests for GitHub repository settings",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "silly-billy",
+      "fingerprint": "23736d928ca8c8ff640858c6ee7af7ca920b22721c398b4684ea5ccd237603f0",
+      "description": "description",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "simple-java-maven-app",
+      "fingerprint": "2391be253976f2d01571de9252702fc12087906f98f405bc6d5d5f2a02a09d94",
+      "description": "For an introductory tutorial on how to use Jenkins to build a simple Java application with Maven.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "smee",
+      "fingerprint": "44f8582701a9038634309f6b51465c8f8ff3666c5a6d865bd18954dd80b8b3ad",
+      "description": "Receives payloads then sends them to your local server",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "Snake",
+      "fingerprint": "fc1347c0fcf6254050370ebd7632fd95ca7809ede02b230487bf4f19e9765b8c",
+      "description": "A simple snake game in java - Well documented",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "storms-debt-players",
+      "fingerprint": "41fa98de9055b662d56744f4ce30400cada72b78b20eea77b9d809103b9304ae",
+      "description": "a collection of resources for my players in the storms debt campaign",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "subs",
+      "fingerprint": "f9f65e95cd5e5b37f40844edcfb8406feb3716e51168a1c8ea2ccced2096611d",
+      "description": "im a repo for subs of all flavors",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "svn-repo",
+      "fingerprint": "c596aa774d70c2d710e43248e05b5621e8e9afd8df090584fb5ca6e0b99e7253",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "tags",
+      "fingerprint": "05fa68aeeaf41fdc3c676005f668b93065fc227586977517c9fef5421009bdfc",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "taking-branches",
+      "fingerprint": "d6fd902582e03559a0082e669903125c1fe6b045f5f1676b5105571ef0c61b7f",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "tech-writing-example",
+      "fingerprint": "9254f90644330eeabb637e0fdb13447a65a024b6746ceadc9cb20b88d43494f1",
+      "description": "Example of using GitHub for documentation",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "test",
+      "fingerprint": "088074ba081dbc2bc43a1c2894be324ae8decec63fdd091072496470a40414a4",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "test-permissions",
+      "fingerprint": "d31ce177acf8e19bf72220eddbf7dafe969136cf2e7158eac36e03bced6ebca7",
+      "description": ":+1:",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "testbed",
+      "fingerprint": "a21cbe094f7da51ba9aa75a6fe630591e57e095270ddbf2357e263d299b8d52f",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "theme",
+      "fingerprint": "5dd5a8a133e36f70034c4d4934aacffcd2304eeac195d45c9c44fc741c7a5356",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "thirty-minutes-to-merge",
+      "fingerprint": "2532ba8eeaef9fde247f327ca552655a45c7ca778e15c643d86de2a736568152",
+      "description": "GitHub Community presents 30 Minutes To Merge - Git Branching Strategies; This is a demo repo",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "tipsntricks",
+      "fingerprint": "5efae520f2cf0ec694bdcb579b408d6987ed7546f5f59c05caa568c5f66890f9",
+      "description": "Git Tips and Tricks Repo",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "tower-defense-game",
+      "fingerprint": "60e59c369853413004c414f52cdc48cb6ed34b8dbdea0bec9270567c6f27a019",
+      "description": "A woodland sci-fi tower defense game",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "truck-yea",
+      "fingerprint": "5d40340cb775ddc3ac44279f9749ff97594c8e5e79a76db7249d5ff0fe1ba9a2",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "universe-haikus-for-mona",
+      "fingerprint": "fb0d8fb8587abb1274f01cb5776314646f08897d60bb2bb4e689a2ae49becd1a",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "universe-talk-track",
+      "fingerprint": "7df23b55d445e116efc8f9201e6f1183a577543c27ae02da1f39af14de0b7b47",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "username.github.io",
+      "fingerprint": "79d8c54ceb1a02cad6a4841a1fde57caa64c23eb4dbb4e227032a01950513607",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "using-a-template",
+      "fingerprint": "3adff771e4361483acd5b62abf68b4d13ac8076297f1cd915cbdd4539c15090b",
+      "description": "No repository description is available yet.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "using-example-template-repo",
+      "fingerprint": "4a09ad141c624f44cfcc3255568bbb7fdbcb47bce6ee7d60a5af27e74d6f7154",
+      "description": "this was made using a template :tada:",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "VisualStudio",
+      "fingerprint": "d33212fe725a0d066deddeb04156534b1bbb5da92a07c1bda72ba96a34c685e4",
+      "description": "GitHub Extension for Visual Studio",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "vm-actions",
+      "fingerprint": "f9ff7fd408742e95a94ac39acc59598a82d1a76b76c743e7ce735301ebeb2d9d",
+      "description": "Testing out GitHub Actions to create a VM within Azure.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "vs-ide",
+      "fingerprint": "266762f92989b539f03cd3d9acb0ce3bd7408dac90061c858ce5bd57920e51c9",
+      "description": "Repository for Visual Studio IDE Week Collab",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "WebGoat",
+      "fingerprint": "52d9f979ff292b5e4dcf2a695a1e788527b71d8de5144bde4d3193eb12ca68ae",
+      "description": "WebGoat is a deliberately insecure application",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    },
+    {
+      "name": "wf-map",
+      "fingerprint": "af298f6a78d31fe9820e46af24b1b22511d9fd1ff820df17bb858fb6fd2c54d7",
+      "description": "A repository for learning Git and GitHub",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "wtd-games",
+      "fingerprint": "ce50306ccffc39ff79325fb97eeac59d5cab784c5e0c410c82ea889e3f3e5bfa",
+      "description": "A fun way to learn about Git and GitHub",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "wtd-merge",
+      "fingerprint": "3ff7654a3b07155f6687571ce528a46f2d1208c688c139b42bfecc0721daaf82",
+      "description": "a repository to show how merges aren't scary ... for real.",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "wtd-notes",
+      "fingerprint": "f4c267b51c2586d3bfc9bff77630b0d28675d6be28b9a9a72eb0195bae97783d",
+      "description": "Notes from sessions at Write the Docs",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "wtd-things",
+      "fingerprint": "f90d2e0f0c0264bce37d6bb5d08451dd7f50a20274efc86dba22244e0b58c675",
+      "description": "Another repo for the How to Git workshop at Write the Docs Portland",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": false,
+      "archived": false
+    },
+    {
+      "name": "www",
+      "fingerprint": "f8df7d24dcad8e7f93d4ad4c7d736ebe97f89be2e890dcc61d688e681383dc00",
+      "description": "The main website for Write the Docs. ",
+      "section": "other",
+      "evidence": "",
+      "enriched": false,
+      "fork": true,
+      "archived": false
+    }
+  ]
+}

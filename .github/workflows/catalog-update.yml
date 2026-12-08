@@ -1,0 +1,106 @@
+name: Update project catalog
+
+on:
+  schedule:
+    - cron: '23 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-update
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.repository == 'beardofedu/project-catalog' && github.ref == 'refs/heads/main' && vars.CATALOG_UPDATES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      needs_ai: ${{ steps.collect.outputs.needs_ai }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Collect complete public repository evidence
+        id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/catalog.py collect --output "$RUNNER_TEMP/catalog-input"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: catalog-input
+          path: ${{ runner.temp }}/catalog-input/input.json
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: catalog-snapshot
+          path: ${{ runner.temp }}/catalog-input/snapshot.json
+          retention-days: 1
+
+  enrich:
+    needs: collect
+    if: needs.collect.outputs.needs_ai == 'true'
+    # Required by gh-aw framework activation/conclusion, not the AI agent job.
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      issues: read
+      pull-requests: read
+      id-token: write
+    uses: ./.github/workflows/catalog-enrich.lock.yml
+    secrets:
+      COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+
+  publish:
+    needs: [collect, enrich]
+    if: always() && !cancelled() && needs.collect.result == 'success' && (needs.enrich.result == 'success' || needs.enrich.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: catalog-snapshot
+          path: ${{ runner.temp }}/catalog-input
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: needs.collect.outputs.needs_ai == 'true'
+        with:
+          name: catalog-suggestions
+          path: ${{ runner.temp }}/catalog-output
+      - name: Validate suggestions and render trusted static HTML
+        run: |
+          python3 scripts/catalog.py publish \
+            --snapshot "$RUNNER_TEMP/catalog-input/snapshot.json" \
+            --result "$RUNNER_TEMP/catalog-output/enrichment.json"
+      - name: Propose or update the single catalog review PR
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
+        with:
+          token: ${{ github.token }}
+          branch: automation/catalog-updates
+          base: main
+          delete-branch: true
+          add-paths: |
+            catalog/catalog.json
+            index.html
+          commit-message: 'chore: refresh public project catalog'
+          title: 'Refresh public project catalog'
+          body: |
+            Refresh owned public repositories, including forks and archived projects.
+
+            Review AI descriptions, supporting evidence excerpts, and new topic sections
+            in `catalog/catalog.json`. Manual curation in `catalog/curation.json` wins.
+            Metadata-only entries remain explicit while bounded enrichment batches drain.
+            The run summary reports the remaining enrichment backlog.
+
+            No automatic merge: merging to main publishes through the existing Pages workflow.
