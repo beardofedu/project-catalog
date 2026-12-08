@@ -140,7 +140,8 @@ class CatalogTests(unittest.TestCase):
             self.curated, TEMPLATE)
         self.assertIn("My reviewed description.", rendered)
         self.assertIn("My title", rendered)
-        self.assertIn("Repository / Fork / Archived", rendered)
+        for label in ("Repository", "Fork", "Archived"):
+            self.assertIn(f'class="IssueLabel color-fg-muted border">{label}</span>', rendered)
         self.assertNotIn('href="#other"', rendered)
 
     def test_title_only_override_still_gets_ai_description(self):
@@ -318,9 +319,20 @@ class CatalogTests(unittest.TestCase):
                 self.anchors = []
                 self.project_links = []
                 self.in_heading = False
+                self.headings = []
+                self.focus_targets = []
+                self.topic_links = []
+                self.stack = []
+                self.theme = {}
 
             def handle_starttag(self, tag, attrs):
                 attrs = dict(attrs)
+                if tag == "html":
+                    self.theme = attrs
+                if tag in ("h1", "h2", "h3"):
+                    self.headings.append(int(tag[1]))
+                if "id" in attrs and attrs.get("tabindex") == "-1":
+                    self.focus_targets.append(attrs["id"])
                 if "id" in attrs:
                     self.ids.append(attrs["id"])
                 if tag == "h3":
@@ -329,14 +341,19 @@ class CatalogTests(unittest.TestCase):
                     href = attrs.get("href", "")
                     if href.startswith("#"):
                         self.anchors.append(href[1:])
+                        if href != "#main":
+                            self.topic_links.append((href[1:], self.stack[-2:]))
                     if self.in_heading:
                         self.project_links.append(href)
                 if "aria-labelledby" in attrs:
                     self.anchors.extend(attrs["aria-labelledby"].split())
+                if tag not in ("meta", "link", "br", "img", "hr", "input"):
+                    self.stack.append(tag)
 
             def handle_endtag(self, tag):
                 if tag == "h3":
                     self.in_heading = False
+                self.stack.pop()
 
         data = catalog.read_json(catalog.ROOT / "catalog/catalog.json")
         rendered = catalog.render(
@@ -344,8 +361,22 @@ class CatalogTests(unittest.TestCase):
             (catalog.ROOT / "index.html").read_text())
         elements = Elements()
         elements.feed(rendered)
+        self.assertEqual(catalog.render(
+            data, catalog.read_json(catalog.ROOT / "catalog/curation.json"), rendered), rendered)
         self.assertEqual(len(elements.ids), len(set(elements.ids)))
         self.assertTrue(set(elements.anchors) <= set(elements.ids))
+        self.assertEqual(elements.headings.count(1), 1)
+        self.assertEqual(elements.headings[0], 1)
+        for previous, current in zip(elements.headings, elements.headings[1:]):
+            self.assertLessEqual(current, previous + 1)
+        self.assertIn("main", elements.focus_targets)
+        self.assertTrue(elements.topic_links)
+        for target, parents in elements.topic_links:
+            self.assertIn(target, elements.focus_targets)
+            self.assertEqual(parents, ["ul", "li"])
+        self.assertEqual(elements.theme["data-color-mode"], "auto")
+        self.assertEqual(elements.theme["data-light-theme"], "light")
+        self.assertEqual(elements.theme["data-dark-theme"], "dark")
         self.assertCountEqual(
             elements.project_links,
             [f"https://github.com/beardofedu/{r['name']}" for r in data["repositories"]])

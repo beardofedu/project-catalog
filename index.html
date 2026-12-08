@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-color-mode="light" data-light-theme="light">
+<html lang="en" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to projects</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="https://github.com/beardofedu">beardofedu <span aria-hidden="true">/</span> project catalog</a>
@@ -24,1006 +24,1008 @@
         <h1 id="page-title">Ideas you can put to work.</h1>
         <p class="intro-copy">Explore public projects, practical guides, tools, training, and creative experiments. Discover useful starting points across everything I create and share on GitHub.</p>
         <nav class="topic-nav" aria-label="Project topics">
+          <ul class="topic-list list-style-none">
       <!-- CATALOG:NAV:START -->
-          <a href="#governance">Governance &amp; assessment</a>
-          <a href="#training">Training &amp; productivity</a>
-          <a href="#creative">Creative example</a>
-          <a href="#other">More projects</a>
+            <li><a class="subnav-item" href="#governance">Governance &amp; assessment</a></li>
+            <li><a class="subnav-item" href="#training">Training &amp; productivity</a></li>
+            <li><a class="subnav-item" href="#creative">Creative example</a></li>
+            <li><a class="subnav-item" href="#other">More projects</a></li>
       <!-- CATALOG:NAV:END -->
+          </ul>
         </nav>
       </section>
 
       <!-- CATALOG:TOPICS:START -->
-      <section class="topic" id="governance" aria-labelledby="governance-title">
+      <section class="topic" id="governance" tabindex="-1" aria-labelledby="governance-title">
         <div class="section-heading">
           <div><p class="eyebrow">01 / Explore projects</p><h2 id="governance-title">Governance &amp; assessment</h2></div>
           <p>Guidance and tools for thoughtful adoption and review.</p>
         </div>
         <div class="project-grid">
-          <article class="project-card Box">
-            <p class="card-kind">Guide</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Guide</span></p>
             <h3><a href="https://github.com/beardofedu/awesome-copilot-governance">Awesome Copilot Governance</a></h3>
             <p>A practical guide to policies, settings, and guardrails for GitHub Copilot. Use it to plan responsible adoption and check how governance controls work.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Guide</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Guide</span></p>
             <h3><a href="https://github.com/beardofedu/awesome-github-governance">Awesome GitHub Governance</a></h3>
             <p>A field guide to governing GitHub Enterprise, GitHub Actions, and GitHub Advanced Security. Use it to explore policy choices, ownership, and ways to verify controls.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Assessment tool</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Assessment tool</span></p>
             <h3><a href="https://github.com/beardofedu/github-enterprise-assessment">GitHub Enterprise Assessment</a></h3>
             <p>A local dashboard and command-line tool that combines read-only GitHub evidence with a questionnaire. Use it to identify improvement opportunities and create prioritized reports for human review.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Publication toolkit</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Publication toolkit</span></p>
             <h3><a href="https://github.com/beardofedu/publish-solution">Publish Solution</a></h3>
             <p>A toolkit that turns a publication request into a risk-based readiness plan for a solution repository. Use it to organize controls and evidence for human review before handing off to a separate deployment process.</p>
           </article>
         </div>
       </section>
 
-      <section class="topic" id="training" aria-labelledby="training-title">
+      <section class="topic" id="training" tabindex="-1" aria-labelledby="training-title">
         <div class="section-heading">
           <div><p class="eyebrow">02 / Explore projects</p><h2 id="training-title">Training &amp; productivity</h2></div>
           <p>Resources for building practical skills with Copilot.</p>
         </div>
         <div class="project-grid">
-          <article class="project-card Box">
-            <p class="card-kind">Training</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Training</span></p>
             <h3><a href="https://github.com/beardofedu/github-copilot-professional-productivity-training">GitHub Copilot Professional Productivity Training</a></h3>
             <p>A one-hour, VS Code-focused training on using GitHub Copilot for personal and small-team productivity. Use its facilitator guide, demonstration, and learner materials to practice building and reviewing a reporting workflow.</p>
           </article>
         </div>
       </section>
 
-      <section class="topic" id="creative" aria-labelledby="creative-title">
+      <section class="topic" id="creative" tabindex="-1" aria-labelledby="creative-title">
         <div class="section-heading">
           <div><p class="eyebrow">03 / Explore projects</p><h2 id="creative-title">Creative example</h2></div>
           <p>A playful example of adapting Copilot to a different kind of work.</p>
         </div>
         <div class="project-grid">
-          <article class="project-card Box">
-            <p class="card-kind">Creative toolkit</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Creative toolkit</span></p>
             <h3><a href="https://github.com/beardofedu/awesome-dnd-copilot">Awesome D&amp;D Copilot</a></h3>
             <p>A collection of Copilot instructions, agents, and templates for Dungeons &amp; Dragons campaigns. Use it to create worlds, maintain campaign notes, and prepare or run sessions.</p>
           </article>
         </div>
       </section>
 
-      <section class="topic" id="other" aria-labelledby="other-title">
+      <section class="topic" id="other" tabindex="-1" aria-labelledby="other-title">
         <div class="section-heading">
           <div><p class="eyebrow">04 / Explore projects</p><h2 id="other-title">More projects</h2></div>
           <p>More public repositories and useful starting points.</p>
         </div>
         <div class="project-grid">
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/_example">_example</a></h3>
             <p>This is a repo for the Suncoast Craftwork</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/ad-command">ad-command</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/agency-jekyll-theme">agency-jekyll-theme</a></h3>
             <p>Agency Theme for Jekyll</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/agentic-workflows-projects">agentic-workflows-projects</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/album-example">album-example</a></h3>
             <p>example of a bunch of stuff</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/another-example-repo">another-example-repo</a></h3>
             <p>Another example repo</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/ansible">ansible</a></h3>
             <p>Ansible Library for Commvault</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/apr-09">apr-09</a></h3>
             <p>Let&#x27;s learn about Git and GitHub</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/arc_quest">arc_quest</a></h3>
             <p>Arcadia Quest Deck Management</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/arcade-cabinet-events">arcade-cabinet-events</a></h3>
             <p>A community-powered browser arcade: submit open-source GitHub games through issues.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/atl-meeting">atl-meeting</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/auto-teamadd">auto-teamadd</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/awesome-dnd-campaign-playtest-example">awesome-dnd-campaign-playtest-example</a></h3>
             <p>Example GitHub issues filed by the awesome-dnd-copilot Campaign Playtester</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/azure-agentic-downstream">azure-agentic-downstream</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/azure-oidc-demo">azure-oidc-demo</a></h3>
             <p>Demo Azure OIDC connection</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/bananas">bananas</a></h3>
             <p>who doesnt want a repo named bananas</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/bear">bear</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/beard-plays-with-actions">beard-plays-with-actions</a></h3>
             <p>Just messing with actions :tada:</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/beardofedu">beardofedu</a></h3>
             <p>My GitHub profile README</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/beardofedu.github.io">beardofedu.github.io</a></h3>
             <p>My Personal Webpage</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/beards-enterprise-agent">beards-enterprise-agent</a></h3>
             <p>Enterprise custom Copilot agents</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/big-files-lfs">big-files-lfs</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/boop-gregors-nose-test">boop-gregors-nose-test</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/branch-protection-test">branch-protection-test</a></h3>
             <p>A repository to test branch protections</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/brian-image">brian-image</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/build-vm-image">build-vm-image</a></h3>
             <p>A repository based on https://github.com/Azure/build-vm-image to build a VM with a GitHub Action</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/building-from-template">building-from-template</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/calculator">calculator</a></h3>
             <p>A node.js demo application</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/caption-this">caption-this</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/caption-this-1">caption-this-1</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/chicago-dev-days">chicago-dev-days</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/class-notes">class-notes</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/cloud-run-github-action">cloud-run-github-action</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/code-scanning-javascript-demo">code-scanning-javascript-demo</a></h3>
             <p>GitHub Code Scanning Javascript Tutorial</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/codeowner-test">codeowner-test</a></h3>
             <p>testing codeowners on multiple branches</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/codeowners">codeowners</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/codespaces-demo-sep">codespaces-demo-sep</a></h3>
             <p>Codespaces DevBox demo: Copilot, Claude Code, internal API/AI gateway access, hardware profiles</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/commands">commands</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/commands-27">commands-27</a></h3>
             <p>example repo for git commands</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/conference-trail">conference-trail</a></h3>
             <p>An Oregon Trail-style satirical journey from GitHub Universe to AWS re:Invent to the East Coast</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/Conflict">Conflict</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/conflict-practice-beardofedu">conflict-practice-beardofedu</a></h3>
             <p>Let&#x27;s resolve some conflicts.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/copilot-agentic-updates-deck">copilot-agentic-updates-deck</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/copilot-calculator">copilot-calculator</a></h3>
             <p>GitHub Copilot vs Anthropic API cost comparison calculator</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/copilot-cli-fun-times">copilot-cli-fun-times</a></h3>
             <p>just a repo for copilot cli stuff</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/copilot-power-hour">copilot-power-hour</a></h3>
             <p>GitHub Copilot Power Hour — 1-hour team training presentation</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/copilot-user-dashboard">copilot-user-dashboard</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/curriculum-patchwork">curriculum-patchwork</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/cvpysdk">cvpysdk</a></h3>
             <p>Developer SDK - Python</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/cya-rpg">cya-rpg</a></h3>
             <p>A Lone Wolf-style choose-your-own-adventure RPG with four classes, stat checks, and an animated d20</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/db-sample-schemas">db-sample-schemas</a></h3>
             <p>Oracle Database Sample Schemas</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/deleted-branch-test">deleted-branch-test</a></h3>
             <p>do commits still exist if the branch is deleted?</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/distributed">distributed</a></h3>
             <p>:thumbsup: Easy to use and beautiful restrospective tool</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/dnd-level20-players">dnd-level20-players</a></h3>
             <p>repo for the players to enjoy life. </p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/docsify">docsify</a></h3>
             <p>🃏 A magical documentation site generator.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/docsify-template">docsify-template</a></h3>
             <p>A repo for me to create docsify-based docs projects in a consistent fashion</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/dotfiles">dotfiles</a></h3>
             <p>stoe ❤ ~/</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/eclipse-example">eclipse-example</a></h3>
             <p>Just a repo showing how to Eclipse the GitHub Flow</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/electron-weather-WIP">electron-weather-WIP</a></h3>
             <p>A place to test the weather app without dirtying our history</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/enteprise-settings-dashboard">enteprise-settings-dashboard</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/everyone-july">everyone-july</a></h3>
             <p>A place to learn GitHub and working locally with GitHub Desktop</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/example-from-template">example-from-template</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/example-repo">example-repo</a></h3>
             <p>This is just an example repo</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/example-repo-labels">example-repo-labels</a></h3>
             <p>just a repo using the labeler action</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/example-repo-march">example-repo-march</a></h3>
             <p>new description</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/example-repo1">example-repo1</a></h3>
             <p>example-repo 1</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/example-repository">example-repository</a></h3>
             <p>This is an example repository description</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/example-template-repository">example-template-repository</a></h3>
             <p>A template repository for testing things</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/example-wip-probot">example-wip-probot</a></h3>
             <p>An example repository with the WIP Probot bot</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/feb-recipes">feb-recipes</a></h3>
             <p>A repo to explore workflows</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/ftc_app">ftc_app</a></h3>
             <p>FTC Android Studio project to create FTC Robot Controller app.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/game-class">game-class</a></h3>
             <p>A fun way to learn about Git and GitHub</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/getting-started-github-apps">getting-started-github-apps</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/gh-docs">gh-docs</a></h3>
             <p>Repository for GH for Docs webcast</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/gh-games">gh-games</a></h3>
             <p>My version of the GitHub School GitHub Games repo</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/gh-page-test">gh-page-test</a></h3>
             <p>looking at new themes</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/ghll-01">ghll-01</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/github-actions-continuous-delivery-azure">github-actions-continuous-delivery-azure</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/github-actions-for-packages">github-actions-for-packages</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/github-audit-log-monitoring-add-on-for-splunk">github-audit-log-monitoring-add-on-for-splunk</a></h3>
             <p>Splunk Add-On to collect audit log events from Github Enterprise Cloud</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/github-copilot-example-files">github-copilot-example-files</a></h3>
             <p>Examples of the different customization files you can create for Copilot</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/github-games">github-games</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/github-games-ankithmjain">github-games-ankithmjain</a></h3>
             <p>A fun way to learn about git troubleshooting.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/github-games-beardofedu">github-games-beardofedu</a></h3>
             <p>A fun way to learn about git troubleshooting.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/github-games-gr">github-games-gr</a></h3>
             <p>Template repo for github-games. Primary purpose is in-person training. Bugs are intentional so we can fix them together.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/github-is">github-is</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/github-issue-templates">github-issue-templates</a></h3>
             <p>:symbols: A collection of GitHub issue and pull request templates</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/github-move-1">github-move-1</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/github-slideshow">github-slideshow</a></h3>
             <p>A robot powered training repository :robot:</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/githubteacher-hubot">githubteacher-hubot</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/graphql-filler">graphql-filler</a></h3>
             <p>Just a repository to contribute to because why not.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/graphql-workshop">graphql-workshop</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/grimloc">grimloc</a></h3>
             <p>a repo for grimloc</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/hackathon-winners">hackathon-winners</a></h3>
             <p>Tongue-in-cheek training: How to use GitHub Copilot to win your company hackathon</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/hello-github-actions">hello-github-actions</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/here-is-another-one">here-is-another-one</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/HTML-ImageSlider">HTML-ImageSlider</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/i-hate-everything">i-hate-everything</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/iac-tutorial">iac-tutorial</a></h3>
             <p>infrastructure as code tutorial</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/im-amazing">im-amazing</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/ima-blog-fam">ima-blog-fam</a></h3>
             <p>im a repo everyone</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/include-example">include-example</a></h3>
             <p>using a jquery load on github pages</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/innersource-template">innersource-template</a></h3>
             <p>A Boilerplate project with the basics for an innersource project</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/intellij">intellij</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/it-summit-copilot-bootcamp">it-summit-copilot-bootcamp</a></h3>
             <p>IT Summit: Accelerated Copilot Bootcamp - Fundamentals to Advanced</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/it-summit-copilot-chat">it-summit-copilot-chat</a></h3>
             <p>IT Summit: GitHub Copilot Chat - Your AI Pair Programmer</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/it-summit-copilot-enterprise">it-summit-copilot-enterprise</a></h3>
             <p>IT Summit: Enterprise Copilot - Secure, Productive, and Scalable</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/JavaScript-Snake">JavaScript-Snake</a></h3>
             <p>The game of Snake written in JavaScript.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/js-koans">js-koans</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/jubilant-potato">jubilant-potato</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/lfs-example">lfs-example</a></h3>
             <p>A repository for showing off how to use Git LFS</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/loading-screen">loading-screen</a></h3>
             <p>A customizable loading screen for trainings</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/locked">locked</a></h3>
             <p>idlkjfhsdlf</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/lol-dmc">lol-dmc</a></h3>
             <p>example of git --bare</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/lol-example">lol-example</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/lol-from-template">lol-from-template</a></h3>
             <p>user authentication</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/mall-mayhem">mall-mayhem</a></h3>
             <p>Neon 80s/90s mall shopping race board game (Phaser, GitHub Pages)</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/mayz-banned">mayz-banned</a></h3>
             <p>lol lol sellas</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/memefab">memefab</a></h3>
             <p>Fabricate Fabulous Memes</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/merge-conflict-resolution">merge-conflict-resolution</a></h3>
             <p>Merge conflict resolution example</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/mermaid">mermaid</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/mermaid-1">mermaid-1</a></h3>
             <p>Generation of diagram and flowchart from text in a similar manner as markdown</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/minimal-mistakes">minimal-mistakes</a></h3>
             <p>:triangular_ruler: Jekyll theme for personal sites, blogs, and portfolios. Two-columns and extremely flexible.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/mn-things01">mn-things01</a></h3>
             <p>messing around</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/my-resume">my-resume</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/mythicpl.us">mythicpl.us</a></h3>
             <p>m+ lame-o site</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/nano-1">nano-1</a></h3>
             <p>repo for nano 1</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/nano-2">nano-2</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/new-repo-thing">new-repo-thing</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/no-big-files">no-big-files</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/node-js-getting-started">node-js-getting-started</a></h3>
             <p>Getting Started with Node on Heroku</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/on-demand-merge-conflict">on-demand-merge-conflict</a></h3>
             <p>Repository for the Merge Conflict course</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/oss-workflows-lab">oss-workflows-lab</a></h3>
             <p>Template Documentation for OSS workflows in an Enterprise </p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/our-issue-template">our-issue-template</a></h3>
             <p>This is a repository to create an issue template</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/polygons">polygons</a></h3>
             <p>submodule for the subs repo</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/pr-dashboard">pr-dashboard</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/practice-repo">practice-repo</a></h3>
             <p>Just a practice repository for advanced Git commands</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/probot-prevent-public-repos">probot-prevent-public-repos</a></h3>
             <p>Probot App to Prevent Public Repositories in an Org</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/project-catalog">project-catalog</a></h3>
             <p>A catalog of public projects, tools, and training resources by beardofedu.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/pyaedt">pyaedt</a></h3>
             <p>AEDT Python Client Package</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/python-sql-exercise">python-sql-exercise</a></h3>
             <p>A repository for a project using Python and SQL</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/reset">reset</a></h3>
             <p>this is a repo for my awesome reset project</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/reset-repo">reset-repo</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/resume-template">resume-template</a></h3>
             <p>:page_facing_up::briefcase::tophat: A simple Jekyll + GitHub Pages powered resume template.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/revert-this">revert-this</a></h3>
             <p>revert example</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/roboticon">roboticon</a></h3>
             <p>Repository for the morning session of Introduction to GitHub</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/sampledoc">sampledoc</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/SanFran-Trip">SanFran-Trip</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/sbom-dashboard">sbom-dashboard</a></h3>
             <p>SBOM dependency dashboard — reads SPDX 2.3 SBOMs from GitHub repos and displays a unified view</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/sbom-example-node">sbom-example-node</a></h3>
             <p>Example Node.js app demonstrating GitHub SBOM generation via the Dependency Graph API</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/sbom-example-python">sbom-example-python</a></h3>
             <p>Example Python Flask app demonstrating GitHub SBOM generation via the Dependency Graph API</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/scrap">scrap</a></h3>
             <p>testing stuff</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/settings">settings</a></h3>
             <p>Pull Requests for GitHub repository settings</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/silly-billy">silly-billy</a></h3>
             <p>description</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/simple-java-maven-app">simple-java-maven-app</a></h3>
             <p>For an introductory tutorial on how to use Jenkins to build a simple Java application with Maven.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/smee">smee</a></h3>
             <p>Receives payloads then sends them to your local server</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/Snake">Snake</a></h3>
             <p>A simple snake game in java - Well documented</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/storms-debt-players">storms-debt-players</a></h3>
             <p>a collection of resources for my players in the storms debt campaign</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/subs">subs</a></h3>
             <p>im a repo for subs of all flavors</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/svn-repo">svn-repo</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/tags">tags</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/taking-branches">taking-branches</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/tech-writing-example">tech-writing-example</a></h3>
             <p>Example of using GitHub for documentation</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/test">test</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/test-permissions">test-permissions</a></h3>
             <p>:+1:</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/testbed">testbed</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/theme">theme</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/thirty-minutes-to-merge">thirty-minutes-to-merge</a></h3>
             <p>GitHub Community presents 30 Minutes To Merge - Git Branching Strategies; This is a demo repo</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/tipsntricks">tipsntricks</a></h3>
             <p>Git Tips and Tricks Repo</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/tower-defense-game">tower-defense-game</a></h3>
             <p>A woodland sci-fi tower defense game</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/truck-yea">truck-yea</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/universe-haikus-for-mona">universe-haikus-for-mona</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/universe-talk-track">universe-talk-track</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/username.github.io">username.github.io</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/using-a-template">using-a-template</a></h3>
             <p>No repository description is available yet.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/using-example-template-repo">using-example-template-repo</a></h3>
             <p>this was made using a template :tada:</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/VisualStudio">VisualStudio</a></h3>
             <p>GitHub Extension for Visual Studio</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/vm-actions">vm-actions</a></h3>
             <p>Testing out GitHub Actions to create a VM within Azure.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/vs-ide">vs-ide</a></h3>
             <p>Repository for Visual Studio IDE Week Collab</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/WebGoat">WebGoat</a></h3>
             <p>WebGoat is a deliberately insecure application</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/wf-map">wf-map</a></h3>
             <p>A repository for learning Git and GitHub</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/wtd-games">wtd-games</a></h3>
             <p>A fun way to learn about Git and GitHub</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/wtd-merge">wtd-merge</a></h3>
             <p>a repository to show how merges aren&#x27;t scary ... for real.</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/wtd-notes">wtd-notes</a></h3>
             <p>Notes from sessions at Write the Docs</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span></p>
             <h3><a href="https://github.com/beardofedu/wtd-things">wtd-things</a></h3>
             <p>Another repo for the How to Git workshop at Write the Docs Portland</p>
           </article>
-          <article class="project-card Box">
-            <p class="card-kind">Repository / Fork</p>
+          <article class="project-card border rounded-2 color-bg-default">
+            <p class="card-labels"><span class="IssueLabel color-fg-muted border">Repository</span> <span class="IssueLabel color-fg-muted border">Fork</span></p>
             <h3><a href="https://github.com/beardofedu/www">www</a></h3>
             <p>The main website for Write the Docs. </p>
           </article>
