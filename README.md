@@ -122,8 +122,11 @@ own public-evidence/session artifacts under repository retention settings.
 
 **Costs and limits:** Actions runner usage and Copilot inference may be billable.
 Unchanged, already-enriched evidence skips the AI workflow entirely. The main
-agent is limited to 12 turns, 15 minutes of inference (25-minute job), and a
-100-AIC proxy budget. The compiler's separate threat-detection pass defaults to
+agent has a shared per-run budget of 40 turns, 15 minutes of inference
+(25-minute job), and a 5,000-AIC proxy budget. Each batch remains capped at 20
+repositories; the agent is instructed to read the input once with `cat` and write
+the complete JSON in one edit rather than making incremental changes.
+The compiler's separate threat-detection pass defaults to
 10 minutes and 400 AIC; `GH_AW_DEFAULT_DETECTION_MAX_AI_CREDITS` can lower that
 budget. AIC is estimated ($0.01/AIC), not a guaranteed native Copilot billing
 cap; routing/detection overhead and native credits differ. Review actual
