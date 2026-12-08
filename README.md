@@ -4,8 +4,9 @@ A catalog of public projects, tools, and training resources by beardofedu.
 
 ## Updating the catalog
 
-The catalog includes **all public repositories owned by `beardofedu`**, including
-forks and archived repositories (marked on their cards). Private repositories
+The catalog tracks **all public repositories owned by `beardofedu`**, including
+forks and archived repositories (marked on their cards). Copilot may hide likely
+one-offs from the page; see [Hiding likely one-offs](#hiding-likely-one-offs). Private repositories
 and repositories owned by organizations or other users are not included.
 The initial generated snapshot uses public GitHub metadata, not AI calls.
 
@@ -80,6 +81,25 @@ missing-description notice), retaining its previous section. These entries stay
 pending for enrichment on a later run; valid suggestions in the same batch still
 publish. Unused proposed sections are discarded with a warning.
 
+#### Hiding likely one-offs
+
+The collector also sends bounded activity signals for each repository: creation
+date, last push date, stars, forks, size, and primary language. Copilot uses them,
+with the README and description, to decide whether a repository belongs in the
+catalog. It may hide one-off experiments, tutorial follow-alongs, sandbox/test
+repositories, empty templates, untouched forks, and undocumented projects that
+haven't been pushed in about two years. It's told to keep substantive, documented,
+archived, or popular projects, and to include a repository when unsure. Every
+hidden repository needs a one-sentence reason. Hidden repositories stay in
+`catalog/catalog.json` (`listed: false`, `listing_reason`) but aren't rendered.
+The run summary lists them with their reasons for review. An invalid or
+unexplained decision falls back to listing the repository.
+
+Activity signals aren't part of fingerprints, so pushes don't cause re-enrichment.
+A hidden repository that gets a newer push is shown again and re-reviewed on the
+next run. Enrichments made before listing decisions existed are re-reviewed once,
+gradually, as part of the normal 20-repository batches.
+
 API, AI, malformed response envelopes/batch identities, or security validation
 failures stop publication without
 deleting the last valid catalog or modifying an existing PR. Later runs reuse
@@ -115,11 +135,13 @@ The default Copilot cost-oriented model router is used, not a guessed model ID.
 
 Edit `catalog/curation.json`, not generated card markup. Its `sections` defines
 stable IDs, labels, descriptions, and preferred order. Its `repositories` map
-accepts `title`, `kind`, `description`, and `section` overrides keyed by exact
-repository name. Set both `description` and `section` to fully curate a project
+accepts `title`, `kind`, `description`, `section`, and `listed` overrides keyed by
+exact repository name. Set both `description` and `section` to fully curate a project
 and bypass AI; partial overrides still permit enrichment of the other fields.
 Keep descriptions concise (one or two sentences) and grounded in the project.
-The six original cards are preserved here. Overrides never hide repositories.
+The six original cards are preserved here. Fully curated repositories are always
+listed unless `listed` is set. Set `"listed": true` to show a repository Copilot
+hid, or `"listed": false` to hide one yourself; these settings always win.
 
 `catalog/catalog.json` records generated data, source fingerprints, AI evidence
 quotes, enrichment status, and generated sections. Only nonempty sections render,
