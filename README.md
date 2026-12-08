@@ -124,8 +124,10 @@ The six original cards are preserved here. Overrides never hide repositories.
 `catalog/catalog.json` records generated data, source fingerprints, AI evidence
 quotes, enrichment status, and generated sections. Only nonempty sections render,
 with alphabetized cards and matching accessible navigation. The renderer updates
-only marked regions in `index.html`; surrounding page copy and `styles.css` stay
-manually editable. After curation changes, regenerate and check locally:
+only marked regions in `index.html`; update the navigation and card templates in
+`scripts/catalog.py`, not the generated markup. Surrounding page copy and
+`styles.css` stay manually editable. After curation changes, regenerate and check
+locally:
 
 ```sh
 python3 scripts/catalog.py render
@@ -164,11 +166,41 @@ mkdir -p assets
 cp node_modules/@primer/css/dist/primer.css assets/primer.css
 ```
 
-Then open `index.html` in a browser. The generated `assets/` and `node_modules/`
-directories are not committed.
+Then open `index.html` in a browser, or serve this directory with
+`python3 -m http.server 8000 --bind 127.0.0.1`. The generated `assets/` and
+`node_modules/` directories are not committed. Pages still publishes static
+HTML/CSS with no client-side JavaScript or application build.
 
 ## Accessibility
 
-The site is designed for keyboard navigation, narrow screens, and browser zoom.
-Automated checks cannot establish WCAG conformance on their own; also review the
-site with keyboard and assistive technologies after changes.
+The site uses Primer CSS 22.1.0 and its bundled primitives for typography,
+spacing, borders, repository labels, and topic navigation. Light/dark colors
+follow the system preference without JavaScript. Stylesheets are served from
+the site itself, not a third-party CDN.
+
+The page has a first-focus skip link, semantic landmarks and heading order,
+list-based topic navigation that moves keyboard focus to its destination,
+visible focus indicators, underlined links, wrapping cards/labels, and
+reduced-motion support. Python regression tests check generated navigation,
+heading order, focus targets, escaping, and byte-stable rendering.
+
+For a browser-based audit, install the optional pinned tools alongside Primer,
+stage `assets/primer.css` as above, and start the local server in another terminal:
+
+```sh
+npm install --no-save --no-package-lock --ignore-scripts @primer/css@22.1.0 @primer/primitives@11.3.1 @playwright/test@1.58.2 axe-core@4.11.0
+npx --no-install playwright install --no-shell chromium
+node scripts/check-accessibility.cjs
+```
+
+The audit checks axe WCAG A/AA rules through WCAG 2.2 plus best practices in
+light/dark mode at 1280px and 320px (equivalent to a 1280px viewport at 400%
+zoom). It also checks keyboard skip/topic navigation, visible focus, theme
+application, reduced motion, and horizontal overflow with increased text
+spacing. An optional URL argument targets another local preview. To use an
+already-installed Chrome instead of downloading Chromium, skip the install
+command and run `PLAYWRIGHT_CHANNEL=chrome node scripts/check-accessibility.cjs`.
+
+Automated checks cannot establish WCAG conformance on their own. Review any
+reported incomplete axe checks manually, and also review real browser zoom,
+keyboard use, forced colors, and screen-reader navigation after changes.

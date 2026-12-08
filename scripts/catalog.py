@@ -294,19 +294,26 @@ def render(catalog, curation, template):
         if not members:
             continue
         sid, title = section["id"], escape(section["title"])
-        nav.append(f'          <a href="#{sid}">{title}</a>')
+        nav.append(f'            <li><a class="subnav-item" href="#{sid}">{title}</a></li>')
         cards = []
         for repo in members:
-            badges = (" / Fork" if repo["fork"] else "") + (" / Archived" if repo["archived"] else "")
+            labels = [repo["kind"]]
+            if repo["fork"]:
+                labels.append("Fork")
+            if repo["archived"]:
+                labels.append("Archived")
+            badges = " ".join(
+                f'<span class="IssueLabel color-fg-muted border">{escape(label)}</span>'
+                for label in labels)
             cards.append(
-                '          <article class="project-card Box">\n'
-                f'            <p class="card-kind">{escape(repo["kind"] + badges)}</p>\n'
+                '          <article class="project-card border rounded-2 color-bg-default">\n'
+                f'            <p class="card-labels">{badges}</p>\n'
                 f'            <h3><a href="https://github.com/{OWNER}/{escape(repo["name"])}">'
                 f'{escape(repo["title"])}</a></h3>\n'
                 f'            <p>{escape(repo["description"])}</p>\n'
                 '          </article>')
         topics.append(
-            f'      <section class="topic" id="{sid}" aria-labelledby="{sid}-title">\n'
+            f'      <section class="topic" id="{sid}" tabindex="-1" aria-labelledby="{sid}-title">\n'
             '        <div class="section-heading">\n'
             f'          <div><p class="eyebrow">{len(topics) + 1:02d} / Explore projects</p>'
             f'<h2 id="{sid}-title">{title}</h2></div>\n'
