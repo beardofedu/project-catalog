@@ -354,6 +354,11 @@ class CatalogTests(unittest.TestCase):
 
         self.curated["repositories"]["oneoff"] = {"listed": True}
         self.assertIn("beardofedu/oneoff", catalog.render(generated, self.curated, TEMPLATE))
+        self.curated["repositories"]["oneoff"] = {
+            "description": "A curated project.", "section": "training"}
+        self.assertIn("beardofedu/oneoff", catalog.render(generated, self.curated, TEMPLATE))
+        self.curated["repositories"]["oneoff"]["listed"] = False
+        self.assertNotIn("beardofedu/oneoff", catalog.render(generated, self.curated, TEMPLATE))
         del self.curated["repositories"]["oneoff"]
 
         repos[1] = {**repos[1], "activity": {"last_push": "2026-11-30"}}
@@ -473,7 +478,7 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual((root / "index.html").read_text(), TEMPLATE)
             self.assertEqual((root / "catalog/catalog.json").read_bytes(), original)
 
-    def test_rendered_catalog_has_unique_ids_resolvable_navigation_and_all_repositories(self):
+    def test_rendered_catalog_has_unique_ids_resolvable_navigation_and_listed_repositories(self):
         class Elements(HTMLParser):
             def __init__(self):
                 super().__init__()
@@ -518,13 +523,14 @@ class CatalogTests(unittest.TestCase):
                 self.stack.pop()
 
         data = catalog.read_json(catalog.ROOT / "catalog/catalog.json")
+        curated = catalog.read_json(catalog.ROOT / "catalog/curation.json")
         rendered = catalog.render(
-            data, catalog.read_json(catalog.ROOT / "catalog/curation.json"),
+            data, curated,
             (catalog.ROOT / "index.html").read_text())
         elements = Elements()
         elements.feed(rendered)
         self.assertEqual(catalog.render(
-            data, catalog.read_json(catalog.ROOT / "catalog/curation.json"), rendered), rendered)
+            data, curated, rendered), rendered)
         self.assertEqual(len(elements.ids), len(set(elements.ids)))
         self.assertTrue(set(elements.anchors) <= set(elements.ids))
         self.assertEqual(elements.headings.count(1), 1)
@@ -539,9 +545,13 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(elements.theme["data-color-mode"], "auto")
         self.assertEqual(elements.theme["data-light-theme"], "light")
         self.assertEqual(elements.theme["data-dark-theme"], "dark")
-        self.assertCountEqual(
-            elements.project_links,
-            [f"https://github.com/beardofedu/{r['name']}" for r in data["repositories"]])
+        expected_links = []
+        for repo in data["repositories"]:
+            override = curated["repositories"].get(repo["name"], {})
+            fully_curated = {"description", "section"} <= override.keys()
+            if override.get("listed", fully_curated or repo.get("listed", True)):
+                expected_links.append(f"https://github.com/beardofedu/{repo['name']}")
+        self.assertCountEqual(elements.project_links, expected_links)
 
 
 if __name__ == "__main__":
